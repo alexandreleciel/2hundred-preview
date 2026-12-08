@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB" data-ground="mist">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2HUNDRED decisions</title>
+<meta name="description" content="The decisions the 2HUNDRED team has to make, and the ones already made.">
+<link rel="icon" href="../kit/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../kit/urbanist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../kit/brand.css">
+<link rel="stylesheet" href="../kit/site.css">
+<link rel="stylesheet" href="decisions.css">
+<script>(function(){var d=document.documentElement;d.classList.add('js');var g=new URLSearchParams(location.search).get('ground');if(g==='pearl'||g==='night'||g==='mist')d.dataset.ground=g;})();</script>
+<!-- The list of decisions: edit decisions.js to add or close one. -->
+<script src="decisions.js" defer></script>
+<script src="page.js" defer></script>
+</head>
+<body>
+<a class="d-skip" href="#open">Skip to the decisions</a>
+<header class="d-top">
+  <a class="th-wordmark" href="../iphone.html" aria-label="2HUNDRED, open the app">2HUNDRED</a>
+  <nav class="d-menu" aria-label="Pages">
+    <a href="../iphone.html">App</a>
+    <a href="../kit/index.html">Kit</a>
+    <a href="index.html" aria-current="page">Decisions <span class="d-badge" data-open-count></span></a>
+  </nav>
+  <div class="d-ground" role="group" aria-label="Page ground">
+    <button type="button" data-ground="mist" aria-pressed="true">Mist</button>
+    <button type="button" data-ground="pearl" aria-pressed="false">Pearl</button>
+    <button type="button" data-ground="night" aria-pressed="false">Night</button>
+  </div>
+</header>
+
+<main class="d-main" id="top">
+  <section class="d-hero" aria-labelledby="d-title">
+    <h1 id="d-title" class="d-count" data-hero>Decisions</h1>
+    <p class="d-how">Choose marks your pick on this computer. A decision closes when its answer is written in decisions.js.</p>
+    <div class="d-filters" role="group" aria-label="Show decisions about" data-filters></div>
+  </section>
+
+  <section class="d-open" id="open" aria-label="Decisions to make" data-open></section>
+
+  <section class="d-made" id="made" aria-labelledby="d-made-title" data-made-section>
+    <h2 class="d-sub" id="d-made-title"><b>Already made.</b> <span>The choice, who made it, and when.</span></h2>
+    <ul class="d-made-list" data-made></ul>
+  </section>
+
+  <footer class="d-end">
+    <span class="th-wordmark">2HUNDRED</span>
+    <p>The decisions. Paris.</p>
+    <div class="d-ground d-ground-end" role="group" aria-label="Page ground">
+      <button type="button" data-ground="mist" aria-pressed="true">Mist</button>
+      <button type="button" data-ground="pearl" aria-pressed="false">Pearl</button>
+      <button type="button" data-ground="night" aria-pressed="false">Night</button>
+    </div>
+  </footer>
+</main>
+
+<div class="d-bar" data-bar hidden>
+  <span class="d-bar-n" data-bar-n></span>
+  <button type="button" class="d-btn d-btn-light" data-copy-picks>Copy my picks</button>
+</div>
+<div class="d-live" role="status" aria-live="polite" data-live></div>
+</body>
+</html>

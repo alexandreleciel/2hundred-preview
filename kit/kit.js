@@ -87,8 +87,18 @@
     });
   }
 
+  /* The open decisions, counted from ../decisions/decisions.js */
+  function placeDecisions() {
+    var list = window.TwoHundredDecisions;
+    if (!list) return;
+    var n = list.filter(function (d) { return d && d.status !== 'decided'; }).length;
+    document.querySelectorAll('[data-decisions-open]').forEach(function (el) { el.textContent = n ? String(n) : (el.closest('.k-nav') ? '' : 'No'); });
+    document.querySelectorAll('[data-decisions-word]').forEach(function (el) { el.textContent = n === 1 ? 'decision' : 'decisions'; });
+  }
+
   function init() {
     placeColours();
+    placeDecisions();
     placePieces();
     setGround(document.documentElement.dataset.ground || 'mist', false);
     document.querySelectorAll('.k-ground button').forEach(function (b) { b.addEventListener('click', function () { setGround(b.dataset.ground, true); }); });
@@ -136,7 +146,7 @@
 
     /* The pill: every section belongs to one of its seven links (data-nav) */
     var nav = document.querySelector('.k-nav'), byKey = {}, current = null;
-    nav.querySelectorAll('a').forEach(function (a) { byKey[a.getAttribute('href').slice(1)] = a; });
+    nav.querySelectorAll('a[href^="#"]').forEach(function (a) { byKey[a.getAttribute('href').slice(1)] = a; });
     if (!('IntersectionObserver' in window)) return;
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {

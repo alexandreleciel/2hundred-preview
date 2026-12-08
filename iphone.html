@@ -71,6 +71,16 @@
   .hint kbd{display:inline-block;min-width:22px;padding:2px 6px;margin:0 3px;border-radius:6px;font:inherit;font-weight:600;color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
   @keyframes hint{0%,100%{opacity:0}12%,80%{opacity:1}}
   :fullscreen .hint{display:none}
+
+  /* The open decisions, counted from decisions/decisions.js. Shown only where there is room beside the phone. */
+  .decide{position:fixed;right:22px;top:18px;display:none;align-items:center;gap:9px;height:36px;padding:0 8px 0 15px;border-radius:18px;
+    font-size:13px;letter-spacing:.01em;color:#fff;text-decoration:none;background:rgba(16,27,40,.34);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+    -webkit-user-select:none;user-select:none;transition:background-color .2s}
+  .decide.room{display:inline-flex}
+  .decide:hover{background:rgba(16,27,40,.46)}
+  .decide:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .decide b{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:#1a2028;background:#fff}
+  :fullscreen .decide,.decide[hidden]{display:none}
   @media (prefers-reduced-motion:reduce){.phone{transition:none}.hint{animation:none;opacity:0}}
 </style>
 </head>
@@ -97,10 +107,21 @@
   </div>
 </main>
 <p class="hint">Press <kbd>F</kbd> for full screen</p>
+<a class="decide" id="decide" href="decisions/index.html" hidden>Decisions <b id="decide-n"></b></a>
+<script src="decisions/decisions.js"></script>
 
 <script>
 (() => {
   const phone = document.getElementById('phone'), frame = document.getElementById('app'), clock = document.getElementById('clock');
+
+  // The number of open decisions, from the same list as the Decisions page.
+  const decide = document.getElementById('decide');
+  const openCount = (window.TwoHundredDecisions || []).filter(item => item && item.status !== 'decided').length;
+  if (openCount) {
+    decide.hidden = false;
+    document.getElementById('decide-n').textContent = openCount;
+    decide.setAttribute('aria-label', `Decisions: ${openCount} to make`);
+  }
 
   // Where the app runs: next to this file when it is opened from the preview, or the preview address when the file is opened on its own.
   const sameSite = location.protocol.startsWith('http');
@@ -114,6 +135,9 @@
     const air = Math.max(28, Math.min(innerHeight, innerWidth) * .045);
     const scale = Math.min((innerHeight - air * 2) / box.h, (innerWidth - air * 2) / box.w, 1.3);
     document.documentElement.style.setProperty('--scale', Math.max(.3, scale).toFixed(4));
+    // The decisions pill sits in the free space to the right of the phone, never over it.
+    const side = (innerWidth - phone.offsetWidth * Math.max(.3, scale)) / 2;
+    decide.classList.toggle('room', side >= 190 && innerWidth >= 720);
   };
   fit();
   addEventListener('resize', fit);

@@ -13,6 +13,7 @@
 <script>(function(){var d=document.documentElement;d.classList.add('js');var g=new URLSearchParams(location.search).get('ground');if(g==='pearl'||g==='night'||g==='mist')d.dataset.ground=g;})();</script>
 <script src="icons.js" defer></script>
 <script src="arc.js" defer></script>
+<script src="../decisions/decisions.js" defer></script>
 <script src="kit.js" defer></script>
 </head>
 <body>
@@ -26,7 +27,7 @@
   </div>
 </header>
 <nav class="k-nav" aria-label="Sections">
-  <a href="#wordmark">logo</a><a href="#arc">arc</a><a href="#colours">colours</a><a href="#type">type</a><a href="#glass">glass</a><a href="#pictures">pictures</a><a href="#site">site</a><a href="#app">app</a><a href="#notes">notes</a>
+  <a href="#wordmark">logo</a><a href="#arc">arc</a><a href="#colours">colours</a><a href="#type">type</a><a href="#glass">glass</a><a href="#pictures">pictures</a><a href="#site">site</a><a href="#app">app</a><a href="#notes">notes</a><a class="k-nav-decide" href="../decisions/index.html">decisions <b data-decisions-open></b></a>
 </nav>
 <main class="k-main k-on" id="top">
 
@@ -256,7 +257,7 @@
 <div class="k-head rv"><h2 id="t-notes">What is settled, what is not.</h2></div>
 <div class="k-notes rv">
 <div class="k-note-row"><h3>Settled</h3><ul><li><b>The wordmark, alone.</b> 2HUNDRED in Urbanist 600, spaced wide. No symbol.</li><li><b>The light grey-blue look.</b> Pale pages, the app's mist behind glass, pearl cards. Never saturated, never dark blue.</li><li><b>The arc.</b> Ticks, a thin line, a white core. Age today, projected lifespan, 200.</li><li><b>Urbanist, the only typeface.</b> Bold first words, light after. Thin numerals, small units.</li><li><b>Copper, for attention only.</b> A small dot. Never a fill.</li><li><b>Projected lifespan, not biological age.</b> </li></ul></div>
-<div class="k-note-row"><h3>Not settled</h3><ul><li><b>Which Health chooser.</b> Petals, body twin, arc, orbs, cards or list. Petals stay the default until then.</li><li><b>The price of the 2HUNDRED plan.</b> €225 a month in the app and on this page.</li><li><b>When the Self-serve plan opens.</b> €99 a month, shown as Soon.</li></ul></div>
+<div class="k-note-row"><h3>Not settled</h3><ul><li><a class="k-decide-line" href="../decisions/index.html"><b><span data-decisions-open>The</span> <span data-decisions-word>decisions</span> to make.</b> On the Decisions page.</a></li></ul></div>
 <div class="k-note-row"><h3>Placeholders</h3><ul><li><b>“Your day, your health, your club.”</b> The app section of the site. Written for the kit.</li><li><b>“200 places, by invitation.”</b> The club section of the site. Written for the kit.</li><li><b>The shop prices.</b> In the app's shop screens.</li><li><b>The members.</b> Sophie, Antoine, Camille, Thomas and Inès are invented for the demo.</li></ul></div>
 <div class="k-note-row"><h3>Files</h3><ul><li><b>brand.css, then site.css.</b> Link both in the head, after Tailwind's preflight if the page uses it. Tokens start with --th-, classes with th-. Add body{margin:0}.</li><li><b>The wrapper.</b> Put class="th-site" on the element that holds the sections, 1120 pixels wide at most, or full width. The sections follow its width.</li><li><b>arc.js and icons.js.</b> Load both with defer. data-arc and data-icon are drawn on load; HTML added later needs TwoHundred.drawArcs(container) and TwoHundred.drawIcons(container).</li><li><b>The arc.</b> TwoHundred.arc(element, {kind: life, goal or day, age, life, goal, tone: white or ink, mini: no words at the ends, draw: draw the line once in view}).</li><li><b>urbanist.woff2.</b> Beside brand.css, which loads it. Urbanist, variable, 100 to 900.</li><li><b>img/.</b> Every picture, as JPEG and WebP with widths for srcset; listed in img/README.txt. On a full-width page keep sizes="100vw" on the hero and plans pictures, as here.</li><li><b>Headings.</b> The hero keeps the h1 the landing page will use; the other sections use h2. Here they sit inside figures, examples within the kit.</li><li><b>kit.css and kit.js.</b> This page only. Not needed on the site.</li></ul></div>
 <div class="k-note-row"><h3>Quality</h3><ul><li><b>Contrast.</b> Measured on Mist, Pearl and Night at 1440 and 390: 4.5:1 for all text, 3:1 for the large white words on glass.</li><li><b>Widths.</b> Checked at 1440, 1024, 768, 390 and 360. Nothing cut, nothing overlapping.</li><li><b>The folder.</b> Every path is relative: the kit works at the root of a site or under a sub-path.</li><li><b>Motion.</b> The arcs draw once, things rise a little. Nothing moves with reduced motion.</li></ul></div>
