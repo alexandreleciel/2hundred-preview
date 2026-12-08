@@ -1,0 +1,150 @@
+/* 2HUNDRED brand shape: six candidate marks (8 December 2026). Classes start with bs-.
+   The marks are drawn by bs.js. Every frame shows one shape the same six ways:
+   alone, app icon, with the wordmark, small, large behind a headline, and as the Health menu.
+   The layout answers to the frame's width (container queries), so it also reads at 390 px. */
+
+/* ---------- The board inside each frame ---------- */
+.bs-grid{display:grid;gap:22px 18px;padding:18px;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"alone" "icons" "lock" "small" "behind" "app"}
+@container (min-width:620px){
+  .bs-grid{padding:24px;grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-areas:"alone alone" "lock small" "behind behind" "app icons"}
+}
+@container (min-width:980px){
+  .bs-grid{padding:28px;grid-template-columns:minmax(0,1.05fr) minmax(0,1.05fr) minmax(0,.9fr);
+    grid-template-areas:"alone alone icons" "lock small app" "behind behind app"}
+}
+.bs-cell{margin:0;display:grid;gap:10px;align-content:start;min-width:0}
+.bs-cell figcaption{font-size:13px;line-height:1.3;color:var(--th-colour-ink-2);padding-left:6px}
+.bs-alone{grid-area:alone}.bs-icons{grid-area:icons}.bs-lock{grid-area:lock}.bs-small{grid-area:small}.bs-behind{grid-area:behind}.bs-app{grid-area:app}
+
+/* The grounds: pearl for ink, the app's mist for white. Text on mist sits on the deeper end so it keeps 4.5:1. */
+.bs-on-pearl{color:var(--th-colour-ink);background:linear-gradient(180deg,#fbfcfe,#edf2f7);box-shadow:inset 0 0 0 1px var(--th-colour-line)}
+.bs-on-mist{color:#fff;background:linear-gradient(180deg,#7088a3,#8da3bb)}
+.bs-on-deep{color:#fff;background:linear-gradient(180deg,#5a738e,#5f7893)}
+.bs-mark{display:inline-grid;place-items:center;line-height:0;flex:none}
+.bs-mark svg{display:block;max-width:100%;height:auto;overflow:visible}
+
+/* (a) Alone */
+.bs-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bs-tile{display:grid;place-items:center;aspect-ratio:5/4;padding:22px;border-radius:var(--th-radius-tile)}
+.bs-big svg{width:min(200px,100%)}
+@container (max-width:619px){.bs-tile{aspect-ratio:1;padding:18px}}
+
+/* (f) App icon: the iOS rounded square at 120 px, on a light home screen */
+.bs-home{display:grid;grid-template-columns:repeat(2,120px);justify-content:center;align-content:center;gap:10px 28px;min-height:100%;padding:30px 20px;border-radius:var(--th-radius-tile);background:linear-gradient(160deg,#dfe7ef,#c3d1df)}
+.bs-home>span{text-align:center;font-size:13px;color:var(--th-colour-ink);letter-spacing:.06em}
+.bs-app-icon{display:grid;place-items:center;width:120px;height:120px;border-radius:27px;overflow:hidden;box-shadow:0 18px 30px -18px rgba(16,30,48,.45)}
+.bs-icon-mist{color:#fff;background:radial-gradient(90% 70% at 30% 18%,rgba(255,255,255,.28),rgba(255,255,255,0) 60%),linear-gradient(180deg,#6f87a2,#8da3bb);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 18px 30px -18px rgba(16,30,48,.45)}
+.bs-icon-pearl{color:var(--th-colour-ink);background:linear-gradient(180deg,#fdfeff,#e6edf4);box-shadow:inset 0 1.5px 0 #fff,inset 0 -18px 24px -20px rgba(96,140,196,.45),0 18px 30px -18px rgba(16,30,48,.4)}
+.bs-icons .bs-home{flex:1}
+@container (min-width:980px){.bs-icons{grid-template-rows:1fr auto;height:100%}}
+
+/* (b) With the wordmark */
+.bs-box{display:flex;align-items:center;justify-content:center;gap:20px;padding:26px 20px;border-radius:var(--th-radius-tile);min-height:124px}
+.bs-lockup{display:inline-flex;align-items:center;gap:13px}
+.bs-lockup .th-wordmark{font-size:20px}
+.bs-lockup.bs-stack{flex-direction:column;gap:16px}
+.bs-lockup.bs-stack .th-wordmark{font-size:17px}
+.bs-lock .bs-box+.bs-box{min-height:170px}
+
+/* (c) Small */
+.bs-sizes{gap:30px;align-items:flex-end;min-height:0;padding:22px 20px}
+.bs-sizes>span{display:grid;justify-items:center;gap:8px}
+.bs-sizes small{font-size:13px;color:var(--th-colour-ink-2)}
+.bs-on-mist.bs-sizes{align-items:center;padding:20px}
+.bs-tab{justify-self:start;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px 0 12px;border-radius:12px 12px 0 0;background:#fff;color:var(--th-colour-ink);font-size:13px;box-shadow:0 0 0 1px var(--th-colour-line);border-bottom:2px solid #dfe7ef}
+
+/* (d) Large, behind a headline: the mark cropped, thin white lines on the mist */
+.bs-hero{position:relative;isolation:isolate;overflow:hidden;min-height:300px;display:flex;align-items:flex-end;padding:30px;border-radius:var(--th-radius-card-small);color:#fff;
+  background:radial-gradient(80% 90% at 85% 10%,rgba(255,255,255,.14),rgba(255,255,255,0) 60%),linear-gradient(180deg,#5d7691,#5a738e)}
+.bs-hero-words{position:relative;display:grid;gap:20px;justify-items:start;max-width:420px}
+.bs-hero .th-headline{font-size:34px}
+.bs-hero .th-headline span{color:#fff}
+.bs-crop{position:absolute;z-index:-1;width:640px;opacity:.34;pointer-events:none;right:var(--bs-crop-r,-120px);top:var(--bs-crop-t,-150px);transform:rotate(var(--bs-crop-turn,0deg))}
+.bs-crop svg{width:640px}
+.bs-hero .th-btn{min-height:48px;transition:transform .25s var(--th-ease),box-shadow .25s}
+.bs-hero .th-btn:hover{box-shadow:0 22px 36px -18px rgba(16,30,48,.75)}
+.bs-hero .th-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@container (max-width:619px){
+  .bs-hero{min-height:360px;padding:24px 22px;align-items:flex-end}
+  .bs-hero .th-headline{font-size:30px}
+  .bs-crop{--bs-scale:.7;width:448px;right:var(--bs-crop-r-s,-110px);top:var(--bs-crop-t-s,-110px)}
+  .bs-crop svg{width:448px}
+}
+
+/* (e) The Health menu, on a phone-sized screen */
+.bs-app-screen{width:min(100%,330px);justify-self:center;display:grid;gap:14px;align-content:start;padding:22px 14px 26px;border-radius:44px;color:#fff;
+  background:radial-gradient(90% 40% at 50% 30%,rgba(255,255,255,.08),rgba(255,255,255,0) 70%),linear-gradient(180deg,#5a738e,#5f7893);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 30px 50px -30px rgba(16,30,48,.6)}
+.bs-app-top{display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+.bs-app-top>span:first-child{font-size:28px;font-weight:300;letter-spacing:-.02em}
+.bs-app-pill{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:17px;background:#fff;color:var(--th-colour-ink);font-size:14px;font-weight:500}
+.bs-menu{min-height:150px}
+.bs-menu-svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--th-font)}
+.bs-read{padding:2px 8px 0;display:grid;gap:6px;min-height:92px;align-content:start}
+.bs-read-h{margin:0;font-size:24px;line-height:1.08;font-weight:300;letter-spacing:-.02em}
+.bs-read-h b{font-weight:700}
+.bs-read p{font-size:14px;line-height:1.4;color:#fff}
+
+/* Shared parts of every menu: a choice is a tab; white lines, the chosen one filled like a pearl card */
+.bs-item{cursor:pointer;outline:none;color:#fff;-webkit-tap-highlight-color:transparent}
+.bs-hit{fill:transparent;stroke:none;transition:stroke .2s}
+.bs-item:focus-visible .bs-hit{stroke:#fff;stroke-width:1.6;stroke-dasharray:3 4}
+.bs-lab{fill:#fff;font-size:13px;font-weight:400;letter-spacing:.01em;transition:opacity .2s}
+.bs-item.on .bs-lab{font-weight:600}
+.bs-ic{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.bs-sh{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.7);stroke-width:1.3;transition:fill .25s,stroke .25s}
+.bs-item:hover .bs-sh{fill:rgba(255,255,255,.22);stroke:#fff}
+.bs-item.on .bs-sh{fill:rgba(255,255,255,.95);stroke:#fff}
+.bs-item.on .bs-in{color:var(--th-colour-ink);fill:var(--th-colour-ink)}
+.bs-item.on .bs-ic.bs-in{fill:none}
+.bs-core{fill:#fff;filter:drop-shadow(0 10px 14px rgba(16,30,48,.3))}
+.bs-ring{fill:rgba(255,255,255,.12)}
+.bs-ic.bs-in:not(.bs-item .bs-ic){color:var(--th-colour-ink)}
+
+/* ---------- 1. Gauge ---------- */
+.bs-gauge{--bs-crop-r:-150px;--bs-crop-t:-200px;--bs-crop-r-s:-170px;--bs-crop-t-s:-140px}
+.bs-m-gauge .bs-tk{stroke:rgba(255,255,255,.5);stroke-width:1.2;stroke-linecap:round}
+.bs-m-gauge .bs-lived{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+.bs-m-gauge .bs-rest{fill:none;stroke:rgba(255,255,255,.8);stroke-width:1.8;stroke-dasharray:.5 6.5;stroke-linecap:round}
+.bs-m-gauge .bs-dot{fill:rgba(255,255,255,.75);transition:r .25s}
+.bs-m-gauge .bs-item:hover .bs-dot{fill:#fff}
+.bs-m-gauge .bs-item.on .bs-dot{fill:#fff}
+.bs-m-gauge .bs-halo{fill:rgba(255,255,255,.3)}
+
+/* ---------- 2. Dial ---------- */
+.bs-dial{--bs-crop-r:-230px;--bs-crop-t:-170px;--bs-crop-r-s:-200px;--bs-crop-t-s:-160px}
+.bs-m-dial .bs-dt{stroke:rgba(255,255,255,.5);stroke-width:1.1;stroke-linecap:round;transition:stroke .2s}
+.bs-m-dial .bs-item:hover .bs-dt{stroke:rgba(255,255,255,.85)}
+.bs-m-dial .bs-item.on .bs-dt{stroke:#fff;stroke-width:1.5}
+
+/* ---------- 3. Two zeros ---------- */
+.bs-twin{--bs-crop-r:-170px;--bs-crop-t:-170px;--bs-crop-r-s:-190px;--bs-crop-t-s:-140px}
+.bs-m-twin .bs-lens{fill:rgba(255,255,255,.16)}
+
+/* ---------- 4. Petal ---------- */
+.bs-petal{--bs-crop-r:-140px;--bs-crop-t:-150px;--bs-crop-turn:-24deg;--bs-crop-r-s:-170px;--bs-crop-t-s:-130px}
+.bs-m-petal .bs-lab{font-size:12.5px}
+
+/* ---------- 5. Horizon ---------- */
+.bs-horizon{--bs-crop-r:-60px;--bs-crop-t:-190px;--bs-crop-r-s:-150px;--bs-crop-t-s:-130px}
+.bs-m-horizon .bs-glow{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.28);stroke-width:1}
+.bs-m-horizon .bs-hz{stroke:rgba(255,255,255,.85);stroke-width:1.2}
+.bs-m-horizon .bs-mist{stroke:rgba(255,255,255,.4);stroke-width:1.2;stroke-linecap:round}
+.bs-m-horizon .bs-mist.bs-far{stroke:rgba(255,255,255,.22)}
+.bs-m-horizon .bs-sh{fill:rgba(255,255,255,.08)}
+.bs-m-horizon .bs-item.on .bs-sh{fill:rgba(255,255,255,.95)}
+
+/* ---------- 6. Glass drop ---------- */
+.bs-drop{--bs-crop-r:-110px;--bs-crop-t:-170px;--bs-crop-r-s:-150px;--bs-crop-t-s:-110px}
+.bs-m-drop .bs-big{fill:url(#bs-glass);stroke:#fff;stroke-width:.7;filter:drop-shadow(0 16px 20px rgba(16,30,48,.3))}
+.bs-m-drop .bs-shine{fill:none;stroke:rgba(140,165,192,.7);stroke-width:1.1;stroke-linecap:round}
+.bs-m-drop .bs-ink{color:var(--th-colour-ink)}
+
+@media (prefers-reduced-motion:reduce){.bs-sh,.bs-hit,.bs-lab,.bs-m-dial .bs-dt,.bs-hero .th-btn{transition:none}}
+/* On a filled petal the focus ring is ink */
+.bs-m-petal .bs-item.on:focus-visible .bs-hit{stroke:var(--th-colour-ink)}
+/* Long names stay clear of their neighbours on the narrow menus */
+.bs-m-horizon .bs-lab,.bs-m-drop .bs-lab{font-size:12px}
+.bs-m-petal .bs-lab{font-size:12px}

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-GB">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2HUNDRED: six top menus for the landing page</title>
+<link rel="icon" href="../../kit/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../kit/urbanist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../kit/brand.css">
+<link rel="stylesheet" href="../options.css">
+<link rel="stylesheet" href="top-menu.css">
+<script src="../../kit/icons.js" defer></script>
+<script src="top-menu.js" defer></script>
+</head>
+<body>
+<header class="o-top">
+  <a class="th-wordmark" href="../../iphone.html">2HUNDRED</a>
+  <nav class="o-jump" aria-label="Versions"><a href="#v1">1</a><a href="#v2">2</a><a href="#v3">3</a><a href="#v4">4</a><a href="#v5">5</a><a href="#v6">6</a></nav>
+  <a class="o-decide" href="../../decisions/index.html#top-menu">Decide</a>
+</header>
+
+<main class="o-main">
+  <h1 class="o-title">Six top menus <span>for the landing page.</span></h1>
+  <p class="o-lead">Each menu sits on the same first screen. Scroll inside a frame to see what it does when you move down the page, and open it in the phone frame.</p>
+
+  <section class="o-version" id="v1">
+    <header class="o-head"><b>1</b><div><h2>Glass pill</h2><p>One floating pill in the centre holds everything. It shrinks and turns to thicker glass when you scroll.</p></div></header>
+    <div class="o-stage tm-stage">
+      <div class="o-frame" data-tm="v1"></div>
+      <div class="o-frame o-phone" data-tm="v1"></div>
+      <dl class="tm-notes"><dt>On scroll</dt><dd>The pill gets smaller and less clear, so the words stay easy to read over any picture.</dd><dt>On a phone</dt><dd>The pill keeps the wordmark and a Menu button. The menu drops down as a glass card under it.</dd></dl>
+    </div>
+  </section>
+
+  <section class="o-version" id="v2">
+    <header class="o-head"><b>2</b><div><h2>Quiet bar</h2><p>A flat bar across the top: wordmark left, links right. It turns to pearl when you scroll.</p></div></header>
+    <div class="o-stage tm-stage">
+      <div class="o-frame" data-tm="v2"></div>
+      <div class="o-frame o-phone" data-tm="v2"></div>
+      <dl class="tm-notes"><dt>On scroll</dt><dd>Clear over the picture, then a lower pearl bar with a fine line under it.</dd><dt>On a phone</dt><dd>A full-screen pearl page with one link per row, the two buttons at the bottom.</dd></dl>
+    </div>
+  </section>
+
+  <section class="o-version" id="v3">
+    <header class="o-head"><b>3</b><div><h2>Centred</h2><p>The wordmark in the middle, the links split on both sides. It hides as you read and comes back when you scroll up.</p></div></header>
+    <div class="o-stage tm-stage">
+      <div class="o-frame" data-tm="v3"></div>
+      <div class="o-frame o-phone" data-tm="v3"></div>
+      <dl class="tm-notes"><dt>On scroll</dt><dd>Down: the bar slides away. Up: it comes back on pearl, without the thin top line.</dd><dt>On a phone</dt><dd>A panel slides in from the left. Member sign in stays one tap away, top right.</dd></dl>
+    </div>
+  </section>
+
+  <section class="o-version" id="v4">
+    <header class="o-head"><b>4</b><div><h2>One button</h2><p>Only the wordmark and one Menu button. The menu opens over the whole screen in large thin words.</p></div></header>
+    <div class="o-stage tm-stage">
+      <div class="o-frame" data-tm="v4"></div>
+      <div class="o-frame o-phone" data-tm="v4"></div>
+      <dl class="tm-notes"><dt>On scroll</dt><dd>The wordmark leaves. Only the round Menu button stays in the corner.</dd><dt>On a phone</dt><dd>The same full-screen menu, on the app's mist.</dd></dl>
+    </div>
+  </section>
+
+  <section class="o-version" id="v5">
+    <header class="o-head"><b>5</b><div><h2>Tab bar</h2><p>The menu sits at the bottom of the screen, like the tab bar in the app.</p></div></header>
+    <div class="o-stage tm-stage">
+      <div class="o-frame" data-tm="v5"></div>
+      <div class="o-frame o-phone" data-tm="v5"></div>
+      <dl class="tm-notes"><dt>On scroll</dt><dd>Down: the bar folds to icons only. Up: the words come back. The top line scrolls away with the page.</dd><dt>On a phone</dt><dd>No menu to open: four tabs and the invitation, always under your thumb.</dd></dl>
+    </div>
+  </section>
+
+  <section class="o-version" id="v6">
+    <header class="o-head"><b>6</b><div><h2>Two pills</h2><p>Links in one pill, the two buttons in another. Between them, a 0 to 200 scale fills as you read.</p></div></header>
+    <div class="o-stage tm-stage">
+      <div class="o-frame" data-tm="v6"></div>
+      <div class="o-frame o-phone" data-tm="v6"></div>
+      <dl class="tm-notes"><dt>On scroll</dt><dd>The pills stay. The ticks light up from 0 to 200 as you go down the page.</dd><dt>On a phone</dt><dd>No menu at all: the wordmark and one button, Request an invitation.</dd></dl>
+    </div>
+  </section>
+</main>
+
+<!-- ==========================================================================
+     The six menus. Each template is one version, ready to lift into the landing page.
+     In the page, .tm-view is the window: what sits at its top or bottom here is position:fixed there.
+     ========================================================================== -->
+
+<!-- 1. Glass pill -->
+<template id="tm-v1">
+  <header class="tm-v1">
+    <nav class="tm-v1-pill" aria-label="Main">
+      <a class="th-wordmark" href="#">2HUNDRED</a>
+      <div class="tm-v1-links"><a href="#">The Method</a><a href="#">The Club</a><a href="#">The App</a><a href="#">Shop</a><a href="#">Journal</a></div>
+      <a class="tm-v1-sign" href="#">Member sign in</a>
+      <a class="th-btn th-btn-primary th-btn-small tm-v1-cta" href="#">Request an invitation</a>
+      <button class="tm-v1-menu" type="button" data-tm-toggle aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
+    </nav>
+    <div class="tm-v1-card" data-tm-panel>
+      <nav class="tm-v1-card-links" aria-label="Main"><a href="#">The Method</a><a href="#">The Club</a><a href="#">The App</a><a href="#">Shop</a><a href="#">Journal</a></nav>
+      <div class="tm-v1-card-act">
+        <a class="th-btn th-btn-primary" href="#">Request an invitation</a>
+        <a class="th-btn th-btn-glass" href="#">Member sign in</a>
+      </div>
+    </div>
+  </header>
+</template>
+
+<!-- 2. Quiet bar -->
+<template id="tm-v2">
+  <header class="tm-v2">
+    <a class="th-wordmark" href="#">2HUNDRED</a>
+    <nav class="tm-v2-links" aria-label="Main"><a href="#">The Method</a><a href="#">The Club</a><a href="#">The App</a><a href="#">Shop</a><a href="#">Journal</a></nav>
+    <div class="tm-v2-act">
+      <a class="tm-v2-sign" href="#">Member sign in</a>
+      <a class="th-btn th-btn-glass th-btn-small" href="#">Request an invitation</a>
+    </div>
+    <button class="tm-v2-menu" type="button" data-tm-toggle aria-expanded="false">Menu</button>
+  </header>
+  <div class="tm-v2-sheet" data-tm-panel>
+    <div class="tm-v2-sheet-top">
+      <a class="th-wordmark" href="#">2HUNDRED</a>
+      <button class="tm-v2-menu" type="button" data-tm-close>Close</button>
+    </div>
+    <nav class="tm-v2-rows" aria-label="Main">
+      <a href="#">The Method<svg data-icon="chevron" data-size="20"></svg></a>
+      <a href="#">The Club<svg data-icon="chevron" data-size="20"></svg></a>
+      <a href="#">The App<svg data-icon="chevron" data-size="20"></svg></a>
+      <a href="#">Shop<svg data-icon="chevron" data-size="20"></svg></a>
+      <a href="#">Journal<svg data-icon="chevron" data-size="20"></svg></a>
+    </nav>
+    <div class="tm-v2-sheet-act">
+      <a class="th-btn th-btn-primary" href="#">Request an invitation</a>
+      <a class="th-btn th-btn-glass" href="#">Member sign in</a>
+    </div>
+  </div>
+</template>
+
+<!-- 3. Centred -->
+<template id="tm-v3">
+  <header class="tm-v3">
+    <div class="tm-v3-util"><span>Paris</span><a href="#">Member sign in</a></div>
+    <div class="tm-v3-main">
+      <nav class="tm-v3-side" aria-label="Main"><a href="#">The Method</a><a href="#">The Club</a><a href="#">The App</a></nav>
+      <a class="th-wordmark" href="#">2HUNDRED</a>
+      <div class="tm-v3-side tm-v3-end"><a href="#">Shop</a><a href="#">Journal</a><a class="th-btn th-btn-primary th-btn-small" href="#">Request an invitation</a></div>
+      <button class="tm-v3-menu" type="button" data-tm-toggle aria-expanded="false" aria-label="Menu"><i aria-hidden="true"></i></button>
+      <a class="tm-v3-user" href="#" aria-label="Member sign in"><svg data-icon="user" data-size="22"></svg></a>
+    </div>
+  </header>
+  <div class="tm-v3-drawer" data-tm-panel>
+    <button class="tm-v3-shade" type="button" data-tm-close tabindex="-1" aria-label="Close the menu"></button>
+    <div class="tm-v3-panel">
+      <div class="tm-v3-panel-top"><span class="th-wordmark">2HUNDRED</span><button class="tm-v3-x" type="button" data-tm-close aria-label="Close the menu"><svg data-icon="close" data-size="22"></svg></button></div>
+      <nav class="tm-v3-panel-links" aria-label="Main"><a href="#">The Method</a><a href="#">The Club</a><a href="#">The App</a><a href="#">Shop</a><a href="#">Journal</a></nav>
+      <div class="tm-v3-panel-act">
+        <a class="th-btn th-btn-primary" href="#">Request an invitation</a>
+        <a class="th-btn th-btn-quiet" href="#">Member sign in</a>
+      </div>
+    </div>
+  </div>
+</template>
+
+<!-- 4. One button -->
+<template id="tm-v4">
+  <header class="tm-v4">
+    <a class="th-wordmark" href="#">2HUNDRED</a>
+    <button class="tm-v4-menu" type="button" data-tm-toggle aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
+  </header>
+  <div class="tm-v4-sheet th-mist" data-tm-panel>
+    <div class="th-photo th-fill" aria-hidden="true"><picture><source type="image/webp" srcset="../../kit/img/hero-mist-1200.webp 1200w, ../../kit/img/hero-mist.webp 2400w" sizes="100vw"><img src="../../kit/img/hero-mist.jpg" alt="" width="2400" height="1600" loading="lazy"></picture></div>
+    <div class="tm-v4-sheet-top">
+      <a class="th-wordmark" href="#">2HUNDRED</a>
+      <button class="tm-v4-menu tm-v4-close" type="button" data-tm-close><span>Close</span><i aria-hidden="true"></i></button>
+    </div>
+    <nav class="tm-v4-words" aria-label="Main"><a href="#">The Method</a><a href="#">The Club</a><a href="#">The App</a><a href="#">Shop</a><a href="#">Journal</a></nav>
+    <div class="tm-v4-sheet-act">
+      <a class="th-btn th-btn-primary" href="#">Request an invitation</a>
+      <a class="th-btn th-btn-glass" href="#">Member sign in</a>
+    </div>
+  </div>
+</template>
+
+<!-- 5. Tab bar. The top line scrolls with the page (data-tm-in-page); the tab bar stays at the bottom. -->
+<template id="tm-v5">
+  <div class="tm-v5-top" data-tm-in-page>
+    <a class="th-wordmark" href="#">2HUNDRED</a>
+    <a class="th-chip tm-v5-sign" href="#"><svg data-icon="user" data-size="18"></svg>Member sign in</a>
+  </div>
+  <nav class="tm-v5 th-glass th-dense" aria-label="Main">
+    <a href="#"><svg data-icon="spark" data-size="22"></svg><span>The Method</span></a>
+    <a href="#"><svg data-icon="people" data-size="22"></svg><span>The Club</span></a>
+    <a href="#"><svg data-icon="health" data-size="22"></svg><span>The App</span></a>
+    <a href="#"><svg data-icon="leaf" data-size="22"></svg><span>Shop</span></a>
+    <a class="tm-v5-journal" href="#"><svg data-icon="plan" data-size="22"></svg><span>Journal</span></a>
+    <a class="tm-v5-invite" href="#"><svg data-icon="ticket" data-size="22"></svg><span>Request an invitation</span></a>
+  </nav>
+</template>
+
+<!-- 6. Two pills, with the 0 to 200 scale between them -->
+<template id="tm-v6">
+  <header class="tm-v6">
+    <nav class="tm-v6-pill" aria-label="Main">
+      <a class="th-wordmark" href="#">2HUNDRED</a>
+      <a class="tm-v6-link" href="#">The Method</a><a class="tm-v6-link" href="#">The Club</a><a class="tm-v6-link" href="#">Shop</a>
+    </nav>
+    <div class="tm-v6-scale" aria-hidden="true"><b>0</b><span data-tm-scale></span><b>200</b></div>
+    <div class="tm-v6-pill tm-v6-end">
+      <a class="tm-v6-link tm-v6-sign" href="#">Member sign in</a>
+      <a class="th-btn th-btn-primary th-btn-small" href="#">Request an invitation</a>
+    </div>
+  </header>
+</template>
+
+<!-- The same short first screen under every menu (not part of any menu) -->
+<template id="tm-page">
+  <section class="tm-hero">
+    <div class="th-photo th-fill" aria-hidden="true"><picture><source type="image/webp" srcset="../../kit/img/hero-right-1200.webp 1200w, ../../kit/img/hero-right.webp 2400w" sizes="100vw"><img src="../../kit/img/hero-right.jpg" alt="" width="2400" height="1600" loading="lazy"></picture></div>
+    <p class="tm-kick">The 200 Method</p>
+    <h3 class="th-headline"><b>Live to 200,</b> <span>at your peak.</span></h3>
+    <p class="th-lead">We believe longevity is two things. One, not dying from preventable causes. Two, staying at your peak.</p>
+  </section>
+  <section class="tm-two">
+    <h3 class="th-headline"><b>Longevity</b> <span>is two things.</span></h3>
+    <div class="tm-two-grid">
+      <article><div class="th-photo th-grade" aria-hidden="true"><img src="../../kit/img/organ-heart-800.webp" srcset="../../kit/img/organ-heart-400.webp 400w, ../../kit/img/organ-heart-800.webp 800w" sizes="400px" alt="" loading="lazy"></div><p><b>One.</b> Not dying from preventable causes.</p></article>
+      <article><div class="th-photo th-grade" aria-hidden="true"><img src="../../kit/img/mist-path-1200.webp" alt="" loading="lazy"></div><p><b>Two.</b> Staying at your peak.</p></article>
+    </div>
+  </section>
+  <section class="tm-method">
+    <h3 class="th-headline"><b>The 200 Method.</b> <span>Made for you.</span></h3>
+    <ul>
+      <li><svg data-icon="drop" data-size="22"></svg><b>Blood tests</b><small>At home</small></li>
+      <li><svg data-icon="care" data-size="22"></svg><b>A longevity doctor</b><small>Yours</small></li>
+      <li><svg data-icon="sachet" data-size="22"></svg><b>A formula made for you</b><small>Every month</small></li>
+      <li><svg data-icon="calendar" data-size="22"></svg><b>A daily protocol</b><small>Each day</small></li>
+      <li><svg data-icon="people" data-size="22"></svg><b>The club</b><small>By invitation</small></li>
+    </ul>
+  </section>
+  <section class="tm-last th-mist">
+    <div class="th-photo th-fill" aria-hidden="true"><img src="../../kit/img/mist-shore-1200.webp" alt="" loading="lazy"></div>
+    <h3 class="th-headline"><b>200 years</b> <span>at your peak.</span></h3>
+    <p class="tm-last-foot"><span class="th-wordmark">2HUNDRED</span><span>Paris</span></p>
+  </section>
+</template>
+</body>
+</html>

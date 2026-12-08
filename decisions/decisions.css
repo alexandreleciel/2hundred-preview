@@ -206,3 +206,13 @@ body.has-bar{padding-bottom:84px}
   .d-item.is-target,.d-made-list li.is-target{animation:none;background:var(--d-tile);box-shadow:0 0 0 24px var(--d-tile)}
   .d-btn,.d-choice,.d-filters button,.d-shot .th-phone,.d-shot .th-phone-frame{transition:none}
 }
+
+/* ---------- Pictures that are not phone screens: a wide page, or a square mark ---------- */
+.d-plain{overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--d-line),0 30px 56px -38px rgba(16,30,48,.45);transition:box-shadow .25s}
+.d-plain img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.d-plain-wide img{height:auto}
+.d-plain-square{aspect-ratio:1;border-radius:26px}
+.d-shot.is-pick .d-plain{box-shadow:0 0 0 2px var(--d-ink),0 30px 56px -38px rgba(16,30,48,.5)}
+.d-shots.d-shots-wide{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
+@media (max-width:1100px){.d-shots.d-shots-wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.d-shots.d-shots-wide>li{flex:0 0 82%}.d-shots.d-shots-square>li{flex:0 0 46%}}

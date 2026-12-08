@@ -5,7 +5,7 @@
 
   var PICKS_KEY = '2h-decisions-picks';   // the picks made on this computer
   var APP_KEY = '2h-mist-unified';        // the app's own saved state, shared with the phone page
-  var AREAS = ['App', 'Brand kit', 'Business'];
+  var AREAS = ['App', 'Website', 'Brand kit', 'Business'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var SMALL = ['the', 'a', 'an', 'of', 'to', 'in', 'on', 'and', 'or', 'when', 'is', 'we', 'do', 'that', 'for'];
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -85,7 +85,8 @@
     var on = pick && pick.option === o.id;
     var tryIt = o.preview ? '<a class="d-btn d-btn-line" href="' + esc(typeof o.preview === 'string' ? o.preview : '../iphone.html' + (o.preview.route || '#/')) + '" data-try="' + esc(d.id + ':' + o.id) + '">Try it<span class="d-sr">: ' + esc(o.label) + '</span></a>' : '';
     return '<li class="d-shot' + (on ? ' is-pick' : '') + '">' +
-      '<div class="th-phone"><div class="th-phone-frame"><div class="th-phone-screen"><img src="' + esc(o.picture) + '" alt="' + esc(o.label) + '" width="393" height="852" loading="lazy" decoding="async"><span class="th-phone-island" aria-hidden="true"></span><span class="th-phone-home" aria-hidden="true"></span></div></div></div>' +
+      (d.pictures ? '<div class="d-plain d-plain-' + esc(d.pictures) + '"><img src="' + esc(o.picture) + '" alt="' + esc(o.label) + '" loading="lazy" decoding="async"></div>' :
+        '<div class="th-phone"><div class="th-phone-frame"><div class="th-phone-screen"><img src="' + esc(o.picture) + '" alt="' + esc(o.label) + '" width="393" height="852" loading="lazy" decoding="async"><span class="th-phone-island" aria-hidden="true"></span><span class="th-phone-home" aria-hidden="true"></span></div></div></div>') +
       '<p class="d-shot-name"><i>' + (i + 1) + '</i>' + esc(o.label) + (on ? ' <em class="d-tag">Your pick</em>' : '') + '</p>' +
       (o.note ? '<p class="d-shot-note">' + esc(o.note) + '</p>' : '') +
       '<div class="d-acts">' + tryIt + '<button type="button" class="d-btn" data-choose="' + esc(d.id + ':' + o.id) + '" aria-pressed="' + !!on + '">' + (on ? 'Chosen' : 'Choose') + '<span class="d-sr"> ' + esc(o.label) + '</span></button></div></li>';
@@ -101,7 +102,7 @@
     var number = open.indexOf(d) + 1, pick = pickOf(d), options = d.options || [];
     var pictured = options.some(function (o) { return o.picture; });
     var body = pictured
-      ? '<ul class="d-shots" aria-label="Options">' + options.map(function (o, i) { return shotHtml(d, o, i, pick); }).join('') + '</ul>'
+      ? '<ul class="d-shots' + (d.pictures ? ' d-shots-' + esc(d.pictures) : '') + '" aria-label="Options">' + options.map(function (o, i) { return shotHtml(d, o, i, pick); }).join('') + '</ul>'
       : '<div class="d-choices" role="group" aria-label="Options">' + options.map(function (o) { return choiceHtml(d, o, pick); }).join('') + '</div>' +
         (options.some(function (o) { return o.preview; }) ? '<p class="d-also">' + options.filter(function (o) { return o.preview; }).map(function (o) {
           return '<a class="d-btn d-btn-line" href="' + esc(typeof o.preview === 'string' ? o.preview : '../iphone.html' + (o.preview.route || '#/')) + '" data-try="' + esc(d.id + ':' + o.id) + '">Try “' + esc(o.label) + '”</a>';

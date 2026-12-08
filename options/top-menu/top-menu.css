@@ -1,0 +1,325 @@
+/* 2HUNDRED top menus (decision top-menu). Classes start with tm-.
+   Needs ../../kit/brand.css. Each version is one block below; the page under the menus is the last block.
+   Phone width = the frame is 860 px or narrower (@container on .o-frame; in the landing page use the viewport). */
+
+/* ---------- The page around the versions: the wide frame gets the whole row ---------- */
+.tm-stage .o-frame:not(.o-phone){flex-basis:100%}
+.tm-notes{flex:1 1 260px;max-width:420px;margin:8px 0 0;display:grid;gap:6px;align-content:start}
+.tm-notes dt{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#5b6774;margin-top:18px}
+.tm-notes dt:first-child{margin-top:0}
+.tm-notes dd{margin:0;font-size:17px;line-height:1.4;color:#1a2028}
+
+/* ---------- The frame: a window with its own scroll ---------- */
+.tm-view{position:relative;height:560px;overflow:hidden;font-family:var(--th-font);color:var(--th-colour-ink);background:#eef2f6;-webkit-font-smoothing:antialiased}
+.tm-view *{box-sizing:border-box}
+:where(.tm-view) a{color:inherit;text-decoration:none}
+:where(.tm-view) button{font-family:inherit;color:inherit;cursor:pointer}
+.tm-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+.tm-scroll::-webkit-scrollbar{display:none}
+.tm-scroll:focus-visible{outline-offset:-4px;border-radius:28px}
+.tm-view[data-open] .tm-scroll{overflow:hidden}
+/* A menu panel is hidden (and out of the tab order) until the view is open */
+.tm-view [data-tm-panel]{visibility:hidden}
+.tm-view[data-open] [data-tm-panel]{visibility:visible;transition-delay:0s}
+.tm-view :focus-visible{outline:2px solid var(--th-colour-ink);outline-offset:3px;border-radius:12px}
+.tm-view .th-mist :focus-visible,.tm-view .th-glass :focus-visible{outline-color:#fff}
+/* Shared line icon for the menu buttons: two lines that turn into a cross when open */
+.tm-view button i{position:relative;display:block;width:18px;height:10px}
+.tm-view button i::before,.tm-view button i::after{content:"";position:absolute;left:0;right:0;height:1.6px;border-radius:1px;background:currentColor;transition:transform .35s var(--th-ease),top .35s var(--th-ease)}
+.tm-view button i::before{top:0}.tm-view button i::after{top:8.4px}
+.tm-view[data-open] [data-tm-toggle] i::before,.tm-view .tm-v4-close i::before{top:4.2px;transform:rotate(45deg)}
+.tm-view[data-open] [data-tm-toggle] i::after,.tm-view .tm-v4-close i::after{top:4.2px;transform:rotate(-45deg)}
+
+
+/* ==========================================================================
+   1. Glass pill: one floating pill in the centre. Shrinks and thickens on scroll.
+   ========================================================================== */
+.tm-v1{position:absolute;z-index:20;top:20px;left:0;right:0;display:flex;flex-direction:column;align-items:center;pointer-events:none;transition:top .4s var(--th-ease)}
+.tm-v1-pill{pointer-events:auto;display:flex;align-items:center;gap:2px;height:64px;padding:0 8px 0 26px;border-radius:32px;
+  background:rgba(247,249,251,.46);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.55),0 26px 44px -30px rgba(16,30,48,.5);
+  transition:height .4s var(--th-ease),padding .4s var(--th-ease),background-color .4s}
+.tm-v1-pill .th-wordmark{font-size:15px;margin-right:26px;transition:font-size .4s var(--th-ease),margin .4s var(--th-ease)}
+.tm-v1-links{display:flex;gap:2px}
+.tm-v1-links a,.tm-v1-sign{display:flex;align-items:center;height:44px;padding:0 14px;border-radius:22px;font-size:15px;white-space:nowrap;transition:background-color .2s}
+.tm-v1-links a:hover,.tm-v1-sign:hover{background:rgba(26,32,40,.07)}
+.tm-v1-sign{margin-left:14px;color:var(--th-colour-ink-2)}
+.tm-v1-sign:hover{color:var(--th-colour-ink)}
+.tm-v1-cta{margin-left:4px;box-shadow:none}
+.tm-v1-menu{display:none;align-items:center;gap:10px;height:44px;padding:0 16px 0 18px;border:0;border-radius:22px;background:var(--th-colour-ink);color:#fff;font-size:15px;font-weight:500}
+/* On scroll: smaller, and more body to the glass */
+.tm-view[data-scrolled] .tm-v1{top:12px}
+.tm-view[data-scrolled] .tm-v1-pill{height:54px;padding-left:22px;background:rgba(247,249,251,.8)}
+.tm-view[data-scrolled] .tm-v1-pill .th-wordmark{font-size:14px;margin-right:16px}
+/* The phone card under the pill */
+.tm-v1-card{pointer-events:auto;position:absolute;top:74px;left:14px;right:14px;padding:12px 12px 14px;border-radius:40px;
+  background:rgba(247,249,251,.9);-webkit-backdrop-filter:blur(26px) saturate(1.2);backdrop-filter:blur(26px) saturate(1.2);
+  box-shadow:inset 0 1.5px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.6),0 40px 70px -36px rgba(16,30,48,.55);
+  opacity:0;transform:translateY(-10px) scale(.97);transform-origin:50% 0;transition:opacity .3s,transform .45s var(--th-ease),visibility 0s linear .45s}
+.tm-view[data-open] .tm-v1-card{opacity:1;transform:none}
+.tm-view[data-scrolled] .tm-v1-card{top:64px}
+.tm-v1-card-links{display:grid;padding:6px 0 10px}
+.tm-v1-card-links a{display:flex;align-items:center;min-height:54px;padding:0 16px;border-radius:20px;font-size:24px;font-weight:300;letter-spacing:-.01em}
+.tm-v1-card-links a:hover{background:rgba(26,32,40,.05)}
+.tm-v1-card-act{display:grid;gap:8px}
+.tm-v1-card-act .th-btn{min-height:54px}
+@container (max-width:860px){
+  .tm-v1{top:14px}
+  .tm-v1-pill{height:58px;padding:0 7px 0 22px}
+  .tm-v1-links,.tm-v1-sign,.tm-v1-cta{display:none}
+  .tm-v1-menu{display:flex}
+  .tm-v1-pill .th-wordmark{margin-right:22px}
+}
+@container (min-width:861px){.tm-v1-card{display:none}}
+
+
+/* ==========================================================================
+   2. Quiet bar: flat, wordmark left, links right. Pearl on scroll.
+   ========================================================================== */
+.tm-v2{position:absolute;z-index:20;inset:0 0 auto;height:88px;display:flex;align-items:center;gap:36px;padding:0 44px;
+  transition:height .35s var(--th-ease),background-color .35s,box-shadow .35s}
+.tm-v2 .th-wordmark{font-size:17px;margin-right:auto}
+.tm-v2-links{display:flex;gap:30px}
+.tm-v2-links a,.tm-v2-sign{position:relative;padding:12px 0;font-size:15px;white-space:nowrap}
+.tm-v2-links a::after,.tm-v2-sign::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1.5px;border-radius:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--th-ease)}
+.tm-v2-links a:hover::after,.tm-v2-sign:hover::after,.tm-v2-links a:focus-visible::after{transform:none}
+.tm-v2-act{display:flex;align-items:center;gap:24px;padding-left:30px;border-left:1px solid rgba(26,32,40,.16)}
+.tm-v2-act .th-btn:hover{background:rgba(26,32,40,.08)}
+.tm-v2-menu{display:none;align-items:center;height:44px;padding:0 18px;border:0;border-radius:22px;background:rgba(26,32,40,.06);box-shadow:inset 0 0 0 1px rgba(26,32,40,.14);font-size:15px;font-weight:500}
+.tm-view[data-scrolled] .tm-v2{height:66px;background:rgba(247,249,251,.84);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);box-shadow:0 1px 0 rgba(26,32,40,.08)}
+.tm-v2-sheet{position:absolute;z-index:30;inset:0;display:flex;flex-direction:column;padding:0 20px 24px;background:linear-gradient(180deg,#fdfeff,#eaf1f9);
+  transform:translateY(-100%);transition:transform .5s var(--th-ease),visibility 0s linear .5s}
+.tm-view[data-open] .tm-v2-sheet{transform:none}
+.tm-v2-sheet-top{display:flex;align-items:center;justify-content:space-between;height:72px}
+.tm-v2-sheet-top .th-wordmark{font-size:15px}
+.tm-v2-sheet .tm-v2-menu{display:flex}
+.tm-v2-rows{display:grid;margin-top:12px}
+.tm-v2-rows a{display:flex;align-items:center;justify-content:space-between;min-height:64px;border-top:1px solid var(--th-colour-line);font-size:24px;font-weight:400;letter-spacing:-.01em}
+.tm-v2-rows a:first-child{border-top:0}
+.tm-v2-rows a .th-icon{color:var(--th-colour-ink-2);transition:transform .25s var(--th-ease)}
+.tm-v2-rows a:hover .th-icon{transform:translateX(4px)}
+.tm-v2-sheet-act{display:grid;gap:10px;margin-top:auto}
+.tm-v2-sheet-act .th-btn{min-height:56px}
+@container (max-width:860px){
+  .tm-v2{height:72px;padding:0 20px}
+  .tm-v2 .th-wordmark{font-size:15px}
+  .tm-v2-links,.tm-v2-act{display:none}
+  .tm-v2-menu{display:flex}
+  .tm-view[data-scrolled] .tm-v2{height:60px}
+}
+@container (min-width:861px){.tm-v2-sheet{display:none}}
+
+
+/* ==========================================================================
+   3. Centred: wordmark in the middle, links on both sides. Hides on the way down, back on the way up.
+   ========================================================================== */
+.tm-v3{position:absolute;z-index:20;inset:0 0 auto;transition:transform .45s var(--th-ease),background-color .35s,box-shadow .35s}
+.tm-v3-util{display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 44px;font-size:13px;letter-spacing:.02em;border-bottom:1px solid rgba(26,32,40,.1);overflow:hidden;transition:height .35s var(--th-ease),opacity .25s,border-color .35s}
+.tm-v3-util a:hover{text-decoration:underline;text-underline-offset:3px}
+.tm-v3-main{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:80px;padding:0 44px;transition:height .35s var(--th-ease)}
+.tm-v3-main .th-wordmark{font-size:21px}
+.tm-v3-side{display:flex;align-items:center;gap:30px;font-size:15px}
+.tm-v3-end{justify-self:end}
+.tm-v3-side a:not(.th-btn){padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .3s var(--th-ease)}
+.tm-v3-side a:not(.th-btn):hover{background-size:100% 1.5px}
+.tm-v3-end .th-btn{margin-left:6px}
+.tm-v3-menu,.tm-v3-user{display:none;place-items:center;width:44px;height:44px;border:0;border-radius:22px;background:none;padding:0}
+.tm-v3-menu:hover,.tm-v3-user:hover{background:rgba(26,32,40,.07)}
+/* On scroll: away on the way down, back on pearl on the way up */
+.tm-view[data-scrolled] .tm-v3{background:rgba(247,249,251,.86);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);box-shadow:0 1px 0 rgba(26,32,40,.08)}
+.tm-view[data-scrolled] .tm-v3-util{height:0;opacity:0;border-color:transparent}
+.tm-view[data-scrolled] .tm-v3-main{height:66px}
+.tm-view[data-deep][data-dir="down"]:not([data-open]) .tm-v3{transform:translateY(-102%)}
+.tm-v3:focus-within{transform:none !important}
+/* The phone panel, from the left */
+.tm-v3-drawer{position:absolute;z-index:30;inset:0;transition:visibility 0s linear .5s}
+.tm-v3-shade{position:absolute;inset:0;width:100%;border:0;background:rgba(26,32,40,.26);opacity:0;transition:opacity .35s}
+.tm-view[data-open] .tm-v3-shade{opacity:1}
+.tm-v3-panel{position:absolute;top:0;bottom:0;left:0;width:min(86%,340px);display:flex;flex-direction:column;padding:0 22px 26px;
+  background:linear-gradient(180deg,#fdfeff,#eaf1f9);border-radius:0 40px 40px 0;box-shadow:30px 0 60px -30px rgba(16,30,48,.5);
+  transform:translateX(-104%);transition:transform .5s var(--th-ease)}
+.tm-view[data-open] .tm-v3-panel{transform:none}
+.tm-v3-panel-top{display:flex;align-items:center;justify-content:space-between;height:76px}
+.tm-v3-panel-top .th-wordmark{font-size:15px}
+.tm-v3-x{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:22px;background:rgba(26,32,40,.06);padding:0}
+.tm-v3-panel-links{display:grid;gap:2px;margin-top:18px}
+.tm-v3-panel-links a{display:flex;align-items:center;min-height:56px;font-size:30px;font-weight:300;letter-spacing:-.02em;transition:padding .25s var(--th-ease)}
+.tm-v3-panel-links a:hover{padding-left:8px}
+.tm-v3-panel-act{display:grid;gap:4px;justify-items:center;margin-top:auto}
+.tm-v3-panel-act .th-btn-primary{width:100%;min-height:56px}
+@container (max-width:860px){
+  .tm-v3-util,.tm-v3-side{display:none}
+  .tm-v3-main{grid-template-columns:44px 1fr 44px;height:68px;padding:0 12px}
+  .tm-v3-main .th-wordmark{grid-column:2;grid-row:1;justify-self:center;font-size:16px}
+  .tm-v3-menu{display:grid;grid-column:1;grid-row:1}
+  .tm-v3-user{display:grid;grid-column:3;grid-row:1}
+  .tm-view[data-scrolled] .tm-v3-main{height:60px}
+}
+@container (min-width:861px){.tm-v3-drawer{display:none}}
+
+
+/* ==========================================================================
+   4. One button: wordmark and Menu. The menu fills the screen in large thin words, on the mist.
+   ========================================================================== */
+.tm-v4{position:absolute;z-index:20;inset:0 0 auto;height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;pointer-events:none}
+.tm-v4>*{pointer-events:auto}
+.tm-v4 .th-wordmark{font-size:17px;transition:opacity .35s,transform .45s var(--th-ease)}
+.tm-v4-menu{display:flex;align-items:center;gap:12px;height:52px;padding:0 20px 0 22px;border:0;border-radius:26px;font-size:15px;font-weight:500;
+  background:rgba(247,249,251,.6);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.55),0 20px 36px -24px rgba(16,30,48,.5);
+  transition:padding .4s var(--th-ease),gap .4s var(--th-ease),background-color .25s}
+.tm-v4-menu:hover{background:rgba(247,249,251,.9)}
+.tm-v4-menu span{display:block;overflow:hidden;max-width:60px;transition:max-width .4s var(--th-ease),opacity .3s}
+/* On scroll: the wordmark leaves; the button becomes a round mark in the corner */
+.tm-view[data-scrolled] .tm-v4 .th-wordmark{opacity:0;transform:translateY(-14px);pointer-events:none}
+.tm-view[data-scrolled] .tm-v4 [data-tm-toggle]{gap:0;padding:0 17px}
+.tm-view[data-scrolled] .tm-v4 [data-tm-toggle] span{max-width:0;opacity:0}
+.tm-v4-sheet{position:absolute;z-index:30;inset:0;display:flex;flex-direction:column;padding:0 40px 32px;
+  opacity:0;transition:opacity .4s,visibility 0s linear .45s}
+.tm-view[data-open] .tm-v4-sheet{opacity:1}
+.tm-v4-sheet-top{display:flex;align-items:center;justify-content:space-between;height:96px}
+.tm-v4-sheet-top .th-wordmark{font-size:17px}
+.tm-v4-close{color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.tm-v4-close:hover{background:rgba(255,255,255,.22)}
+.tm-v4-words{display:grid;justify-items:start;align-content:center;flex:1}
+.tm-v4-words a{font-size:60px;line-height:1.12;font-weight:200;letter-spacing:-.03em;transition:font-weight .3s,transform .4s var(--th-ease),opacity .4s}
+.tm-v4-words a:hover,.tm-v4-words a:focus-visible{font-weight:400}
+.tm-v4-words a:focus-visible{outline-offset:2px}
+.tm-v4-words:hover a:not(:hover){opacity:.72}
+.tm-view:not([data-open]) .tm-v4-words a{transform:translateY(16px)}
+.tm-v4-words a:nth-child(2){transition-delay:.03s}.tm-v4-words a:nth-child(3){transition-delay:.06s}.tm-v4-words a:nth-child(4){transition-delay:.09s}.tm-v4-words a:nth-child(5){transition-delay:.12s}
+.tm-v4-sheet-act{display:flex;gap:12px}
+/* The sheet is on the mist: white buttons, as on the app's pictures */
+.tm-v4-sheet .th-btn-primary{background:#fff;color:var(--th-colour-ink)}
+.tm-v4-sheet .th-btn-glass{color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.tm-v4-sheet .th-btn-glass:hover{background:rgba(255,255,255,.18)}
+@container (max-width:860px){
+  .tm-v4,.tm-v4-sheet-top{height:76px}
+  .tm-v4{padding:0 16px 0 22px}
+  .tm-v4 .th-wordmark,.tm-v4-sheet-top .th-wordmark{font-size:15px}
+  .tm-v4-menu{height:48px}
+  .tm-v4-sheet{padding:0 16px 22px 22px}
+  .tm-v4-words a{font-size:44px;line-height:1.16}
+  .tm-v4-sheet-act{flex-direction:column}
+  .tm-v4-sheet-act .th-btn{min-height:56px}
+}
+
+
+/* ==========================================================================
+   5. Tab bar: at the bottom, like the app's own. Folds to icons on the way down.
+   ========================================================================== */
+.tm-v5-top{position:absolute;z-index:2;inset:0 0 auto;height:92px;display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+.tm-v5-top .th-wordmark{font-size:17px}
+.tm-v5-sign{background:rgba(247,249,251,.55) !important;-webkit-backdrop-filter:blur(16px) !important;backdrop-filter:blur(16px) !important}
+.tm-v5-sign:hover{background:rgba(247,249,251,.9) !important}
+.tm-v5{position:absolute;z-index:20;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:7px;border-radius:40px;
+  transition:padding .4s var(--th-ease)}
+.tm-v5 a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:96px;height:64px;padding:0 12px;border-radius:32px;color:#fff;transition:height .4s var(--th-ease),min-width .4s var(--th-ease),background-color .2s}
+.tm-v5 a span{font-size:13px;font-weight:500;line-height:1;white-space:nowrap;transition:opacity .25s,max-height .4s var(--th-ease);max-height:16px}
+.tm-v5 a:hover{background:rgba(255,255,255,.16)}
+.tm-v5 .tm-v5-invite{flex-direction:row;gap:9px;margin-left:8px;padding:0 24px 0 20px;background:#fff;color:var(--th-colour-ink);box-shadow:0 10px 22px -14px rgba(16,30,48,.7)}
+.tm-v5 .tm-v5-invite span{font-size:15px;max-height:none}
+.tm-v5 .tm-v5-invite:hover{background:#f1f4f8}
+/* On the way down: icons only */
+.tm-view[data-deep][data-dir="down"] .tm-v5 a:not(.tm-v5-invite){height:52px;min-width:60px;gap:0}
+.tm-view[data-deep][data-dir="down"] .tm-v5 a:not(.tm-v5-invite) span{opacity:0;max-height:0}
+.tm-view[data-deep][data-dir="down"] .tm-v5 .tm-v5-invite{height:52px}
+@container (max-width:860px){
+  .tm-v5-top{height:72px;padding:0 14px 0 22px}
+  .tm-v5-top .th-wordmark{font-size:15px}
+  .tm-v5{left:12px;right:12px;bottom:16px;transform:none;justify-content:space-between;padding:6px}
+  .tm-v5 .tm-v5-journal{display:none}
+  .tm-v5 a{min-width:0;flex:1;height:60px;padding:0 2px}
+  .tm-v5 a span{font-size:12px}
+  .tm-v5 .tm-v5-invite{flex:none;width:60px;height:60px;padding:0;margin-left:4px;border-radius:30px}
+  .tm-v5 .tm-v5-invite span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tm-view[data-deep][data-dir="down"] .tm-v5 a:not(.tm-v5-invite){min-width:0;height:48px}
+  .tm-view[data-deep][data-dir="down"] .tm-v5 .tm-v5-invite{width:48px;height:48px}
+}
+
+
+/* ==========================================================================
+   6. Two pills: links left, the two buttons right, the 0 to 200 scale between. No menu on a phone.
+   ========================================================================== */
+.tm-v6{position:absolute;z-index:20;top:18px;left:22px;right:22px;display:flex;align-items:center;gap:28px;pointer-events:none}
+.tm-v6>*{pointer-events:auto}
+.tm-v6-pill{display:flex;align-items:center;gap:2px;height:58px;padding:0 7px 0 24px;border-radius:29px;
+  background:rgba(247,249,251,.66);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.55),0 22px 40px -28px rgba(16,30,48,.5);transition:background-color .35s}
+.tm-view[data-scrolled] .tm-v6-pill,.tm-view[data-scrolled] .tm-v6-scale{background:rgba(247,249,251,.9)}
+.tm-v6-pill .th-wordmark{font-size:15px;margin-right:18px}
+.tm-v6-link{display:flex;align-items:center;height:44px;padding:0 14px;border-radius:22px;font-size:15px;white-space:nowrap;transition:background-color .2s}
+.tm-v6-link:hover{background:rgba(26,32,40,.07)}
+.tm-v6-end{padding-left:7px}
+.tm-v6-sign{color:var(--th-colour-ink-2)}
+.tm-v6-sign:hover{color:var(--th-colour-ink)}
+.tm-v6-end .th-btn{box-shadow:none}
+/* The scale sits on a slim strip of the same glass, so the ticks read over any part of the page */
+.tm-v6-scale{flex:1;display:flex;align-items:center;gap:12px;min-width:0;height:36px;padding:0 18px;border-radius:18px;font-size:13px;color:var(--th-colour-ink);
+  background:rgba(247,249,251,.5);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);transition:background-color .35s}
+.tm-v6-scale b{font-weight:500;font-variant-numeric:tabular-nums}
+.tm-v6-scale span{flex:1;display:flex;align-items:center;justify-content:space-between;height:16px}
+.tm-v6-scale i{display:block;width:1.4px;height:8px;border-radius:1px;background:rgba(26,32,40,.26);transition:background-color .3s,height .3s var(--th-ease)}
+.tm-v6-scale i.tm-long{height:14px}
+.tm-v6-scale i.tm-lit{background:var(--th-colour-ink)}
+@container (max-width:860px){
+  .tm-v6{top:12px;left:12px;right:12px;flex-wrap:wrap;gap:10px 8px;justify-content:space-between}
+  .tm-v6-pill{height:54px;padding:0 6px 0 20px}
+  .tm-v6-pill .tm-v6-link,.tm-v6-end .tm-v6-sign{display:none}
+  .tm-v6>.tm-v6-pill:first-child{padding:0 16px}
+  .tm-v6-pill .th-wordmark{margin-right:0;font-size:14px}
+  .tm-v6-end{padding-left:6px}
+  .tm-v6-end .th-btn{padding:0 16px}
+  .tm-v6-scale{order:3;flex:1 1 100%;height:30px;padding:0 14px;font-size:12px}
+}
+
+
+/* ==========================================================================
+   The same short page under every menu: a first screen on a light picture, then three sections.
+   ========================================================================== */
+.tm-hero{position:relative;isolation:isolate;min-height:560px;display:grid;align-content:center;justify-items:center;gap:18px;text-align:center;padding:110px 48px 64px;overflow:hidden}
+.tm-hero>.th-photo{--th-pos:100% 70%}
+.tm-hero>.th-photo::after{background:linear-gradient(180deg,rgba(247,249,251,.55),rgba(247,249,251,.1) 45%,rgba(247,249,251,0) 70%,rgba(247,249,251,.35))}
+.tm-kick{margin:0;font-size:15px;font-weight:600;letter-spacing:.02em}
+.tm-hero .th-headline{font-size:72px;line-height:1}
+.tm-hero .th-headline span{color:var(--th-colour-ink-photo)}
+.tm-hero .th-lead{max-width:40ch;font-size:19px;color:var(--th-colour-ink)}
+.tm-two{padding:96px 48px;background:linear-gradient(180deg,#f9fbfd,#eef2f6)}
+.tm-two .th-headline,.tm-method .th-headline{font-size:46px;text-align:center;margin-bottom:44px}
+.tm-two-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:0 auto}
+.tm-two article{display:grid;gap:18px}
+.tm-two .th-photo{height:240px;border-radius:var(--th-radius-card-small)}
+.tm-two p{margin:0;font-size:24px;font-weight:300;line-height:1.2;letter-spacing:-.01em}
+.tm-two p b{font-weight:600}
+.tm-method{padding:96px 48px 150px;background:var(--th-ground-light)}
+.tm-method ul{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:1040px;margin:0 auto;padding:0;list-style:none}
+.tm-method li{display:grid;gap:6px;align-content:start;padding:22px 20px 24px;border-radius:var(--th-radius-tile);background:linear-gradient(180deg,#fdfeff,#eaf1f9);box-shadow:inset 0 1.5px 0 #fff,0 20px 40px -32px rgba(16,30,48,.45)}
+.tm-method li .th-icon{margin-bottom:10px}
+.tm-method li b{font-size:17px;font-weight:600;line-height:1.2}
+.tm-method li small{font-size:15px;color:var(--th-colour-ink-2)}
+.tm-last{min-height:460px;display:grid;align-content:center;justify-items:center;padding:80px 48px 150px;text-align:center}
+.tm-last .th-headline{font-size:60px}
+.tm-last .th-headline span{color:var(--th-colour-on-2)}
+.tm-last-foot{position:absolute;left:48px;right:48px;bottom:34px;margin:0;display:flex;justify-content:space-between;font-size:14px}
+.tm-last-foot .th-wordmark{font-size:14px}
+@container (max-width:860px){
+  .tm-hero{padding:96px 22px 56px;gap:14px}
+  .tm-hero>.th-photo{--th-pos:84% 70%}
+  .tm-hero .th-headline{font-size:44px}
+  .tm-hero .th-lead{font-size:17px}
+  .tm-two,.tm-method{padding:72px 20px}
+  .tm-method{padding-bottom:120px}
+  .tm-two .th-headline,.tm-method .th-headline{font-size:32px;margin-bottom:28px}
+  .tm-two-grid{grid-template-columns:1fr}
+  .tm-two .th-photo{height:180px;border-radius:32px}
+  .tm-two p{font-size:21px}
+  .tm-method ul{grid-template-columns:1fr 1fr;gap:10px}
+  .tm-method li:last-child{grid-column:1/-1}
+  .tm-last{min-height:420px;padding:72px 22px 150px}
+  .tm-last .th-headline{font-size:38px}
+  .tm-last-foot{left:22px;right:22px;bottom:110px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .tm-view *,.tm-view *::before,.tm-view *::after{transition-duration:.01s !important;transition-delay:0s !important}
+}

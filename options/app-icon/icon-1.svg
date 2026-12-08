@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>2HUNDRED app icon 1: Numeral</title>
+<!-- Urbanist is set as text here. Convert the text to outlines before exporting the PNGs. -->
+<style>@font-face{font-family:Urbanist;src:url('../../kit/urbanist.woff2') format('woff2');font-weight:100 900}</style>
+<defs>
+  <linearGradient id="ai1-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f87a2"/><stop offset=".55" stop-color="#7f97b1"/><stop offset="1" stop-color="#8da3bb"/></linearGradient>
+  <radialGradient id="ai1-l" cx=".12" cy=".02" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="ai1-b" cx="1" cy="1" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1024" height="1024" fill="url(#ai1-g)"/>
+<rect width="1024" height="1024" fill="url(#ai1-l)"/>
+<rect width="1024" height="1024" fill="url(#ai1-b)"/>
+<text x="506" y="648" text-anchor="middle" font-family="Urbanist" font-size="372" font-weight="300" letter-spacing="-12" fill="#fff">200</text>
+</svg>

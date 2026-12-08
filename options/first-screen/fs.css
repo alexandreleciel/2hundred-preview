@@ -1,0 +1,189 @@
+/* 2HUNDRED first screen: six versions of the landing hero. Classes start with fs-.
+   Needs ../../kit/brand.css (and ../../kit/arc.js for 1). Each version answers to the width of its frame
+   (container queries): about 720 px tall wide, 760 px tall at phone width. One block per version. */
+
+/* ---------- Shared by all six: the frame and the small quiet top bar ---------- */
+.fs-v{position:relative;isolation:isolate;overflow:hidden;height:720px;font-family:var(--th-font);color:var(--th-colour-ink);-webkit-font-smoothing:antialiased}
+.fs-v *{box-sizing:border-box}
+.fs-v a{-webkit-tap-highlight-color:transparent}
+.fs-bar{position:absolute;z-index:5;inset:0 0 auto;height:84px;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.fs-bar .th-wordmark{font-size:16px;color:inherit}
+.fs-bar .th-btn{min-height:42px;padding:0 18px;font-size:14px}
+.fs-v.th-on-light .fs-bar .th-btn-glass:hover{background:rgba(26,32,40,.08)}
+.fs-v.th-mist .fs-bar .th-btn-glass{background:rgba(30,46,64,.46)}
+.fs-v.th-mist .fs-bar .th-btn-glass:hover{background:rgba(30,46,64,.6)}
+.fs-acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.fs-v .th-btn-primary:hover{transform:translateY(-1px)}
+.th-on-light.fs-v .th-btn-primary:hover{background:#2a323c}
+/* The quiet link sits on pictures too: full ink, so it keeps 4.5:1 everywhere */
+.fs-v.th-on-light .th-btn-quiet{color:var(--th-colour-ink);text-decoration-color:rgba(26,32,40,.32)}
+.fs-v .th-btn-quiet:hover{text-decoration-color:currentColor}
+.fs-h{font-size:inherit}
+.fs-v.th-mist{color:#fff}
+
+@container (max-width:640px){
+  .fs-v{height:760px}
+  .fs-bar{height:72px;padding:0 18px}
+  .fs-bar .th-wordmark{font-size:14px}
+  .fs-bar .th-btn{min-height:40px;padding:0 15px;font-size:13px}
+  .fs-acts{flex-direction:column;align-items:stretch;gap:4px;width:100%}
+  .fs-acts .th-btn-quiet{align-self:center}
+}
+
+/* ---------- 1. Arc: the kit hero, refined ---------- */
+.fs-arc>.th-photo{--th-pos:100% 70%}
+.fs-arc>.th-photo::after{background:linear-gradient(180deg,rgba(247,249,251,.62),rgba(247,249,251,.18) 50%,rgba(247,249,251,0) 72%,rgba(247,249,251,.28))}
+.fs-arc-body{position:absolute;inset:84px 40px 0;display:grid;justify-items:center;align-content:center;text-align:center;padding-bottom:40px}
+.fs-arc-gauge{width:330px;margin-bottom:20px}
+.fs-arc .th-headline{font-size:56px;line-height:1}
+.fs-arc .th-headline span{color:var(--th-colour-ink-photo)}
+.fs-arc .th-lead{font-size:18px;margin:18px 0 30px;color:var(--th-colour-ink);max-width:40ch}
+.fs-arc .fs-acts{justify-content:center}
+@container (max-width:640px){
+  .fs-arc>.th-photo{--th-pos:4% 70%}
+  .fs-arc-body{inset:72px 20px 0;padding-bottom:20px}
+  .fs-arc-gauge{width:262px;margin-bottom:14px}
+  .fs-arc .th-headline{font-size:40px}
+  .fs-arc .th-lead{font-size:16px;margin:14px 0 24px}
+}
+
+/* ---------- 2. Numeral: a huge thin 200 on pearl, the mist moving inside it ---------- */
+.fs-num{background:radial-gradient(120% 80% at 50% 0,#fbfcfd,#eef2f6 70%,#e6ecf2)}
+.fs-num-h{position:absolute;left:0;right:0;top:96px;margin:0;display:grid;justify-items:center;font-weight:inherit}
+.fs-num-pre{font-size:30px;font-weight:300;letter-spacing:-.01em;color:var(--th-colour-ink-soft);margin-bottom:-.2em;position:relative;z-index:1}
+.fs-num-big{display:block;font-size:min(50cqw,470px);line-height:.9;font-weight:150;letter-spacing:-.06em;margin-right:.06em;
+  padding:0 .08em 0 .02em;color:#5f7793;
+  background:radial-gradient(38% 46% at 30% 40%,rgba(223,231,239,.95),rgba(223,231,239,0) 70%),radial-gradient(30% 40% at 72% 62%,rgba(195,209,223,.9),rgba(195,209,223,0) 70%),linear-gradient(180deg,#5b7390,#7890aa 55%,#6a829e);
+  background-size:200% 100%,200% 100%,100% 100%;background-position:0 0,100% 0,0 0;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fs-num-drift 26s ease-in-out infinite alternate}
+@keyframes fs-num-drift{to{background-position:100% 0,0 0,0 0}}
+.fs-num-foot{position:absolute;left:40px;right:40px;bottom:40px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding-top:26px;border-top:1px solid var(--th-colour-line)}
+.fs-num-two{margin:0;display:grid;gap:4px;font-size:20px;font-weight:300;line-height:1.3;letter-spacing:-.01em}
+.fs-num-two b{font-weight:600}
+@container (max-width:900px){.fs-num-foot{flex-direction:column;align-items:flex-start;gap:22px}}
+@container (max-width:640px){
+  .fs-num-h{top:176px}
+  .fs-num-pre{font-size:24px;margin-bottom:0}
+  .fs-num-big{font-size:min(56cqw,240px);background-size:420% auto,auto}
+  .fs-num-foot{left:20px;right:20px;bottom:28px;gap:24px;padding-top:22px}
+  .fs-num-two{font-size:18px}
+}
+
+/* ---------- 3. Your age: a slider, and the wide 0 to 200 arc answers ---------- */
+.fs-age{background:linear-gradient(180deg,#f6f8fb,#e3eaf1)}
+.fs-age-words{position:absolute;left:40px;right:40px;top:120px;display:grid;justify-items:center;text-align:center;gap:16px}
+.fs-age .th-headline{font-size:52px;line-height:1}
+.fs-age .th-lead{font-size:18px;max-width:42ch;color:var(--th-colour-ink-2)}
+.fs-age-scale{position:absolute;left:24px;right:24px;top:318px;height:220px}
+.fs-age-arc{display:block;width:100%;height:100%;overflow:visible;font-family:var(--th-font)}
+.fs-age-arc .t{stroke:rgba(26,32,40,.26);stroke-width:1.4;stroke-linecap:round}
+.fs-age-arc .t.on{stroke:var(--th-colour-ink)}
+.fs-age-arc .rest{fill:none;stroke:rgba(26,32,40,.42);stroke-width:2;stroke-dasharray:.5 8;stroke-linecap:round}
+.fs-age-arc .lived{fill:none;stroke:var(--th-colour-ink);stroke-width:2.6;stroke-linecap:round}
+.fs-age-arc .lab{font-size:13px;fill:var(--th-colour-ink-2);letter-spacing:.04em}
+.fs-age-arc .lab.b{font-size:15px;font-weight:600;fill:var(--th-colour-ink)}
+.fs-age-arc .halo{fill:rgba(26,32,40,.12)}
+.fs-age-arc .dot{fill:var(--th-colour-ink)}
+.fs-age-arc .goal{fill:var(--th-colour-pearl);stroke:var(--th-colour-ink);stroke-width:1.6}
+.fs-age-read{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);margin:0;display:flex;align-items:baseline;gap:8px;font-size:15px;color:var(--th-colour-ink-2)}
+.fs-age-n{font-size:var(--th-num-m);color:var(--th-colour-ink)}
+.fs-age-ctl{position:absolute;left:40px;right:40px;bottom:40px;display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap}
+.fs-age-field{display:flex;align-items:center;gap:14px;min-height:60px;padding:0 22px 0 24px;border-radius:30px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--th-colour-line),0 18px 34px -26px rgba(16,30,48,.4);font-size:15px;font-weight:500;color:var(--th-colour-ink)}
+.fs-age-field input{-webkit-appearance:none;appearance:none;width:200px;height:28px;margin:0;background:transparent;cursor:pointer}
+.fs-age-field input::-webkit-slider-runnable-track{height:2px;border-radius:1px;background:linear-gradient(90deg,var(--th-colour-ink) var(--fs-p,27%),rgba(26,32,40,.2) var(--fs-p,27%))}
+.fs-age-field input::-moz-range-track{height:2px;border-radius:1px;background:rgba(26,32,40,.2)}
+.fs-age-field input::-moz-range-progress{height:2px;background:var(--th-colour-ink)}
+.fs-age-field input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--th-colour-ink),0 6px 14px -6px rgba(16,30,48,.6);transition:transform .2s var(--th-ease)}
+.fs-age-field input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--th-colour-ink),0 6px 14px -6px rgba(16,30,48,.6)}
+.fs-age-field input:hover::-webkit-slider-thumb{transform:scale(1.12)}
+.fs-age-field input:focus-visible{outline:2px solid var(--th-colour-ink);outline-offset:6px;border-radius:14px}
+.fs-age-ctl .fs-acts{flex-wrap:nowrap}
+@container (max-width:900px){.fs-age-ctl{flex-direction:column;gap:18px}}
+@container (max-width:640px){
+  .fs-age-words{left:20px;right:20px;top:100px;gap:12px}
+  .fs-age .th-headline{font-size:38px}
+  .fs-age .th-lead{font-size:16px}
+  .fs-age-scale{left:14px;right:14px;top:300px;height:200px}
+  .fs-age-ctl{left:20px;right:20px;bottom:28px;gap:14px}
+  .fs-age-field{width:100%;justify-content:space-between}
+  .fs-age-field input{flex:1;width:auto}
+  .fs-age-ctl .fs-acts{flex-wrap:wrap}
+}
+
+/* ---------- 4. Mist: the app's own mist, edge to edge, four words in white ---------- */
+.fs-mist>.th-photo{position:absolute;inset:0;z-index:-1}
+.fs-mist>.th-photo img{object-position:58% 60%;animation:fs-mist-breathe 40s ease-in-out infinite alternate;transform-origin:62% 62%}
+@keyframes fs-mist-breathe{from{transform:scale(1)}to{transform:scale(1.07)}}
+/* A lighter veil than the app's at the top, so the mist stays light; it deepens only under the words. */
+.fs-mist>.th-photo::after{background:linear-gradient(180deg,rgba(104,130,160,.6),rgba(104,130,160,.66) 50%,rgba(90,116,146,.8))}
+.fs-mist::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(40,60,84,0) 45%,rgba(40,60,84,.34))}
+.fs-mist-words{position:absolute;left:48px;right:48px;bottom:48px;display:grid;justify-items:start;gap:14px}
+.fs-mist .th-headline{font-size:min(13cqw,112px);line-height:.92;letter-spacing:-.035em}
+.fs-mist .th-headline b{font-weight:300}
+.fs-mist .th-lead{font-size:19px;color:#fff;margin-bottom:16px}
+.fs-mist .th-btn-primary:hover{background:var(--th-colour-pearl-2)}
+@container (max-width:640px){
+  .fs-mist>.th-photo img{object-position:56% 60%}
+  .fs-mist-words{left:20px;right:20px;bottom:28px;gap:10px}
+  .fs-mist .th-headline{font-size:64px}
+  .fs-mist .th-lead{font-size:17px;margin-bottom:14px}
+}
+
+/* ---------- 5. Two halves: one half for each thing, the button on the seam ---------- */
+.fs-two{background:var(--th-colour-frost)}
+.fs-two-halves{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.fs-two-half{position:relative;overflow:hidden;display:flex;align-items:flex-start;padding:128px 40px 0}
+.fs-two-half>.th-photo{position:absolute;inset:0;z-index:-1}
+.fs-two-half>.th-photo::after{background:linear-gradient(180deg,rgba(247,249,251,.82),rgba(247,249,251,.5) 34%,rgba(247,249,251,.06) 62%)}
+.fs-two-one>.th-photo img{object-position:50% 30%}
+.fs-two-two>.th-photo img{object-position:55% 60%}
+.fs-two-half+.fs-two-half{box-shadow:inset 1px 0 0 rgba(255,255,255,.7)}
+.fs-two-say{margin:0;display:grid;gap:10px;max-width:15ch}
+.fs-two-k{font-size:15px;font-weight:600}
+.fs-two-say .th-headline{font-size:44px;line-height:1.02}
+.fs-two-say .th-headline b{display:block}
+.fs-two-say .th-headline span{color:var(--th-colour-ink-photo)}
+.fs-two-seam{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);width:min(560px,calc(100% - 64px));display:grid;justify-items:center;gap:18px;text-align:center;padding:26px 28px 20px;border-radius:var(--th-radius-card-small)}
+.fs-two-seam .th-headline{font-size:30px}
+.fs-two-seam .fs-acts{justify-content:center}
+@container (max-width:640px){
+  .fs-two-halves{grid-template-columns:1fr;grid-template-rows:290px 1fr;inset:72px 0 0}
+  .fs-two-half{padding:22px 20px 0}
+  .fs-two-half>.th-photo::after{background:linear-gradient(90deg,rgba(247,249,251,.84),rgba(247,249,251,.4) 60%,rgba(247,249,251,.1))}
+  .fs-two-half+.fs-two-half{box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+  .fs-two-say{gap:6px;max-width:none}
+  .fs-two-say .th-headline{font-size:30px}
+  .fs-two-seam{left:12px;right:12px;bottom:12px;width:auto;transform:none;padding:22px 18px 12px;gap:14px;border-radius:32px}
+  .fs-two-seam .th-headline{font-size:25px}
+}
+
+/* ---------- 6. The app: words on one side, the real app on the other ---------- */
+.fs-app>.th-photo{--th-pos:100% 50%}
+.fs-app>.th-photo::after{background:linear-gradient(90deg,rgba(247,249,251,.84),rgba(247,249,251,.5) 50%,rgba(247,249,251,.12))}
+.fs-app-words{position:absolute;left:48px;top:0;bottom:0;width:min(460px,52%);display:grid;align-content:center;justify-items:start;gap:18px;padding-top:40px}
+.fs-app .th-headline{font-size:54px;line-height:1}
+.fs-app .th-headline b{display:block}
+.fs-app .th-headline span{color:var(--th-colour-ink-photo)}
+.fs-app .th-lead{font-size:18px;color:var(--th-colour-ink);max-width:34ch;margin-bottom:12px}
+.fs-app-phone{position:absolute;right:7%;bottom:-96px;width:300px;container-type:inline-size;animation:fs-app-rise 1.4s var(--th-ease) both .2s}
+@keyframes fs-app-rise{from{opacity:0;transform:translateY(40px)}}
+.fs-app-frame{position:relative;aspect-ratio:393/852;border-radius:15cqw;padding:1.5cqw;background:linear-gradient(150deg,#f4f7fa,#c9d3dd 38%,#e9eef3 62%,#b9c5d1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 0 0 1px rgba(26,32,40,.12),0 40px 70px -40px rgba(16,30,48,.55)}
+.fs-app-screen{position:relative;width:100%;height:100%;border-radius:13.6cqw;overflow:hidden;background:var(--th-colour-mist)}
+.fs-app-screen picture{display:block;height:100%}
+.fs-app-screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.fs-app-status{position:absolute;z-index:2;inset:0 0 auto;height:11.7cqw;display:flex;align-items:center;padding:0 10cqw;color:#fff;font-size:4.2cqw;font-weight:600}
+.fs-app-island{position:absolute;z-index:3;left:50%;top:2.8cqw;width:27cqw;height:7.6cqw;margin-left:-13.5cqw;border-radius:4cqw;background:#07090c}
+@container (max-width:860px){.fs-app-phone{right:4%;width:276px;bottom:-110px}.fs-app .th-headline{font-size:46px}}
+@container (max-width:640px){
+  .fs-app>.th-photo::after{background:linear-gradient(180deg,rgba(247,249,251,.86),rgba(247,249,251,.6) 50%,rgba(247,249,251,.2))}
+  .fs-app-words{left:20px;right:20px;top:96px;bottom:auto;width:auto;align-content:start;justify-items:center;text-align:center;gap:12px;padding:0}
+  .fs-app .th-headline{font-size:38px}
+  .fs-app .th-lead{font-size:16px;margin-bottom:6px}
+  .fs-app-phone{right:auto;left:50%;top:auto;bottom:-250px;width:250px;margin-left:-125px}
+}
+
+/* ---------- Calm motion only, and none when it is asked for ---------- */
+@media (prefers-reduced-motion:reduce){
+  .fs-num-big,.fs-mist>.th-photo img,.fs-app-phone{animation:none}
+  .fs-age-field input::-webkit-slider-thumb{transition:none}
+}

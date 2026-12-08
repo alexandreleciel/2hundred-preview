@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>2HUNDRED app icon 6: Horizon</title>
+<defs>
+  <linearGradient id="ai6-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f87a2"/><stop offset=".6" stop-color="#a9bccf"/><stop offset="1" stop-color="#dfe7ef"/></linearGradient>
+  <linearGradient id="ai6-land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3d1df"/><stop offset="1" stop-color="#8ea3b9"/></linearGradient>
+  <radialGradient id="ai6-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".4" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <filter id="ai6-fog" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="26"/></filter>
+  <filter id="ai6-sun" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+  <clipPath id="ai6-up"><rect width="1024" height="624"/></clipPath>
+</defs>
+<rect width="1024" height="624" fill="url(#ai6-sky)"/>
+<rect y="624" width="1024" height="400" fill="url(#ai6-land)"/>
+<ellipse cx="512" cy="624" rx="420" ry="300" fill="url(#ai6-glow)" clip-path="url(#ai6-up)"/>
+<circle cx="512" cy="624" r="118" fill="#fff" fill-opacity=".92" filter="url(#ai6-sun)" clip-path="url(#ai6-up)"/>
+<rect x="0" y="618" width="1024" height="12" fill="#fff"/>
+<ellipse cx="420" cy="712" rx="520" ry="30" fill="#fff" fill-opacity=".3" filter="url(#ai6-fog)"/>
+<ellipse cx="760" cy="560" rx="360" ry="26" fill="#fff" fill-opacity=".3" filter="url(#ai6-fog)"/>
+</svg>

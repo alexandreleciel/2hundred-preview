@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>2HUNDRED app icon 3: Glass</title>
+<defs>
+  <linearGradient id="ai3-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f87a2"/><stop offset="1" stop-color="#8ea3b9"/></linearGradient>
+  <linearGradient id="ai3-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93a9c0"/><stop offset=".62" stop-color="#b4c5d6"/><stop offset="1" stop-color="#dfe7ef"/></linearGradient>
+  <radialGradient id="ai3-body" cx=".38" cy=".3" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".55" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></radialGradient>
+  <linearGradient id="ai3-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset=".65" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient>
+  <radialGradient id="ai3-spec" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <filter id="ai3-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+  <filter id="ai3-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+  <clipPath id="ai3-c"><circle cx="512" cy="492" r="292"/></clipPath>
+</defs>
+<rect width="1024" height="1024" fill="url(#ai3-g)"/>
+<ellipse cx="512" cy="826" rx="230" ry="36" fill="#1e2e40" fill-opacity=".22" filter="url(#ai3-soft)"/>
+<circle cx="512" cy="492" r="292" fill="url(#ai3-in)"/>
+<circle cx="512" cy="492" r="292" fill="url(#ai3-body)"/>
+<g clip-path="url(#ai3-c)">
+  <circle cx="512" cy="492" r="292" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="70" filter="url(#ai3-soft)"/>
+  <ellipse cx="560" cy="770" rx="250" ry="90" fill="#fff" fill-opacity=".55" filter="url(#ai3-soft)"/>
+</g>
+<circle cx="512" cy="492" r="289" fill="none" stroke="url(#ai3-rim)" stroke-width="7"/>
+<ellipse cx="410" cy="340" rx="118" ry="58" transform="rotate(-32 410 340)" fill="url(#ai3-spec)" filter="url(#ai3-blur)"/>
+</svg>

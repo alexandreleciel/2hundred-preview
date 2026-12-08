@@ -1,0 +1,90 @@
+/* 2HUNDRED versions: the app icon. Classes start with ai-.
+   The six icons are drawn once as SVG symbols in index.html (and as icon-1.svg to icon-6.svg, full bleed:
+   iOS masks the corners itself). This file only shows them: large, small, on a home screen, in a notification.
+   Every version uses the same blocks below; only the artwork changes. */
+
+.ai-defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ---------- One icon, any size: the iOS rounded square (radius 22.37% of the side) ---------- */
+.ai-ico{display:block;flex:none;width:var(--ai-size,60px);aspect-ratio:1;border-radius:22.37%;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(26,32,40,.06);transform:translateZ(0)}
+.ai-ico svg{display:block;width:100%;height:100%}
+.ai-60{--ai-size:60px}.ai-40{--ai-size:40px}.ai-29{--ai-size:29px}
+
+/* ---------- The board: icon and sizes on the left, home screens, then the notification ---------- */
+.ai-board{padding:40px}
+.ai-board{display:grid;grid-template-columns:260px 1fr;grid-template-areas:"show homes" "show notify";gap:32px 40px;align-items:start}
+.ai-show{grid-area:show;display:grid;gap:24px;justify-items:center}
+.ai-homes{grid-area:homes;display:grid;grid-template-columns:1fr 1fr;gap:24px;justify-items:center}
+.ai-notify{grid-area:notify}
+
+/* The icon large. A link to its SVG file: it lifts on hover and presses in like a tap. */
+.ai-big{display:block;border-radius:50px;text-decoration:none;transition:transform .3s var(--th-ease)}
+.ai-big .ai-ico{--ai-size:220px;box-shadow:inset 0 0 0 1px rgba(26,32,40,.06),0 30px 50px -26px rgba(16,30,48,.5),0 6px 14px -8px rgba(16,30,48,.3);transition:box-shadow .3s}
+.ai-big:hover{transform:translateY(-3px)}
+.ai-big:hover .ai-ico{box-shadow:inset 0 0 0 1px rgba(26,32,40,.06),0 40px 60px -28px rgba(16,30,48,.55),0 8px 18px -8px rgba(16,30,48,.3)}
+.ai-big:active{transform:scale(.96)}
+.ai-big:focus-visible{outline-offset:8px}
+
+/* Small sizes, on a light and a dark ground */
+.ai-sizes{display:grid;gap:10px;width:100%}
+.ai-strip{display:flex;align-items:flex-end;justify-content:space-around;gap:12px;padding:18px 14px 12px;border-radius:26px}
+.ai-strip figure{display:grid;justify-items:center;gap:8px}
+.ai-strip figcaption{font-size:12px;line-height:1;color:var(--th-colour-ink-2)}
+.ai-strip-light{background:var(--th-colour-pearl-2)}
+.ai-strip-dark{background:#151c25}
+.ai-strip-dark figcaption{color:rgba(255,255,255,.78)}
+.ai-file{width:100%}
+
+/* ---------- A drawn iPhone home screen (plain placeholder apps, ours in the second row) ---------- */
+.ai-home{display:grid;gap:12px;justify-items:center;width:100%;max-width:290px;margin:0}
+.ai-home figcaption{font-size:13px;color:var(--th-colour-ink-2)}
+.ai-screen{container-type:inline-size;position:relative;width:100%;aspect-ratio:290/520;border-radius:40px;overflow:hidden;
+  box-shadow:0 0 0 7px #1a2028,0 0 0 8px #3a4552,0 30px 50px -30px rgba(16,30,48,.6)}
+.ai-light .ai-screen{background:radial-gradient(70% 45% at 20% 18%,#fbfcfe,rgba(251,252,254,0)),radial-gradient(80% 60% at 90% 85%,#c9d6e4,rgba(201,214,228,0)),linear-gradient(180deg,#eef2f7,#dbe3ec);color:var(--th-colour-ink)}
+.ai-dark .ai-screen{background:radial-gradient(70% 50% at 25% 15%,#2a3646,rgba(42,54,70,0)),linear-gradient(180deg,#18202b,#0b1017);color:#fff}
+.ai-status{display:flex;justify-content:space-between;align-items:center;padding:5.5cqi 9cqi 0 10cqi;font-size:max(10px,4.4cqi);font-weight:600;letter-spacing:.01em}
+.ai-status i{width:7.5cqi;height:3.6cqi;border-radius:1.2cqi;box-shadow:inset 0 0 0 1px currentColor;position:relative;opacity:.9}
+.ai-status i::after{content:"";position:absolute;inset:.8cqi 1.8cqi .8cqi .8cqi;border-radius:.6cqi;background:currentColor}
+.ai-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:4.6cqi 0;margin:0;padding:8cqi 4.5cqi 0;list-style:none}
+.ai-app{display:grid;justify-items:center;gap:1.8cqi}
+.ai-app i,.ai-dock i{display:block;width:15.5cqi;aspect-ratio:1;border-radius:22.37%}
+.ai-app b{display:block;width:10cqi;height:1.9cqi;margin-top:.8cqi;border-radius:1cqi;background:currentColor;opacity:.16}
+.ai-dark .ai-app b{opacity:.26}
+.ai-app .ai-ico{--ai-size:15.5cqi;box-shadow:inset 0 0 0 1px rgba(26,32,40,.06)}
+.ai-ours span{font-size:max(9px,3.1cqi);line-height:1;font-weight:500;letter-spacing:.01em;white-space:nowrap}
+.ai-light .ai-ours span{color:var(--th-colour-ink)}
+.ai-dark .ai-ours span{color:#fff}
+.ai-pages{position:absolute;left:0;right:0;bottom:29cqi;display:flex;justify-content:center;gap:2cqi}
+.ai-pages i{width:2cqi;height:2cqi;border-radius:50%;background:currentColor;opacity:.25}
+.ai-pages i:first-child{opacity:.7}
+.ai-dock{position:absolute;left:3.5cqi;right:3.5cqi;bottom:3.5cqi;display:flex;justify-content:space-around;padding:3.8cqi 3cqi;border-radius:10cqi}
+.ai-light .ai-dock{background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.ai-dark .ai-dock{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+
+/* ---------- A notification, as it comes in over the app's mist ---------- */
+.ai-notify{padding:28px;border-radius:40px;background:var(--th-ground-app)}
+.ai-banner{display:flex;align-items:center;gap:13px;max-width:440px;margin:0 auto;padding:13px 16px 13px 13px;border-radius:26px;
+  background:rgba(247,249,251,.86);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 20px 40px -24px rgba(16,30,48,.6)}
+.ai-banner .ai-ico{--ai-size:40px;border-radius:9px}
+.ai-banner-text{flex:1;min-width:0;display:grid;gap:2px}
+.ai-banner-text p{font-size:15px;line-height:1.3;color:var(--th-colour-ink)}
+.ai-banner-text p:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ai-banner-text strong{font-size:15px;font-weight:600;letter-spacing:.02em}
+.ai-banner-text small{font-size:13px;color:var(--th-colour-ink-2)}
+
+/* ---------- The frame at phone width (container query: the frame, not the browser) ---------- */
+@container (max-width:860px){
+  .ai-board{grid-template-columns:1fr;grid-template-areas:"show" "homes" "notify"}
+  .ai-show{max-width:340px;margin:0 auto;width:100%}
+}
+@container (max-width:560px){
+  .ai-board{padding:28px 18px}
+  .ai-homes{grid-template-columns:1fr;gap:32px}
+  .ai-notify{padding:18px 12px;border-radius:30px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ai-big,.ai-big .ai-ico{transition:none}
+}

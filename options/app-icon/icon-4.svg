@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>2HUNDRED app icon 4: Pearl</title>
+<defs>
+  <linearGradient id="ai4-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfeff"/><stop offset="1" stop-color="#e6eef7"/></linearGradient>
+  <radialGradient id="ai4-b" cx=".5" cy="1.08" r=".7"><stop offset="0" stop-color="#608cc4" stop-opacity=".2"/><stop offset="1" stop-color="#608cc4" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1024" height="1024" fill="url(#ai4-g)"/>
+<rect width="1024" height="1024" fill="url(#ai4-b)"/>
+<path d="M212 664A300 300 0 0 1 790.2 551.6" fill="none" stroke="#1a2028" stroke-width="34" stroke-linecap="round"/>
+<circle cx="790.2" cy="551.6" r="46" fill="#1a2028"/>
+</svg>

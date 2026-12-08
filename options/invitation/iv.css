@@ -1,0 +1,233 @@
+/* 2HUNDRED versions: the invitation a friend receives (decision id: invitation-page).
+   Six versions of the page Camille opens when Alex, a member, invites her. Classes start with iv-.
+   Each version answers to the width of its frame (@container), so the wide frame and the 390 px
+   phone frame show the same version. One block of css per version. Needs ../../kit/brand.css. */
+
+/* ---------- Shared by all six ---------- */
+.iv{position:relative;min-height:720px;font-family:var(--th-font);overflow:hidden}
+@container (max-width:520px){.iv{min-height:780px}}
+.iv h3{margin:0}
+/* The member's initials in a circle: never a picture we make up. */
+.iv-initials{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;font-style:normal;font-size:13px;font-weight:600;letter-spacing:.02em;background:var(--th-colour-ink);color:#fff}
+.iv-initials-l{width:52px;height:52px;font-size:20px;font-weight:500;background:linear-gradient(180deg,#c3d1df,#a9bccf);color:var(--th-colour-ink)}
+.iv-initials-s{width:26px;height:26px;margin-left:-9px;font-size:12px;background:#fff;color:var(--th-colour-ink)}
+.iv .th-btn-primary:hover{transform:translateY(-1px);box-shadow:0 22px 38px -20px rgba(16,30,48,.7)}
+.iv .th-mist .th-btn-primary:hover,.iv.th-mist .th-btn-primary:hover{background:#f1f5f9}
+.iv .th-btn:focus-visible{outline-offset:4px;border-radius:32px}
+/* On pictures: a soft shade at the top (under the wordmark) and at the foot (under the words),
+   so small white words keep 4.5:1 while the middle of the picture stays light. */
+.iv-shade::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(34,54,78,.34),rgba(34,54,78,0) 150px),linear-gradient(0deg,rgba(34,54,78,var(--iv-foot,.42)),rgba(34,54,78,0) var(--iv-reach,55%))}
+
+/* ---------- 1. Sealed: a glass envelope that opens by itself ---------- */
+.iv1{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 24px 56px;text-align:center}
+.iv1 .th-photo img{--th-pos:50% 40%;filter:saturate(.4) brightness(1.08)}
+.iv1-mark{position:absolute;top:34px;left:50%;transform:translateX(-50%);margin:0;font-size:15px}
+.iv1-env{position:relative;width:340px;max-width:100%;aspect-ratio:3/2;margin-top:130px;padding:0;border:0;background:none;cursor:pointer;perspective:1100px;font-family:inherit;color:inherit;transition:transform .5s var(--th-ease)}
+.iv1-env:hover{transform:translateY(-3px)}
+.iv1-env:focus-visible{outline:2px solid #fff;outline-offset:8px;border-radius:30px}
+.iv1-env>span{position:absolute;display:block}
+.iv1-back{inset:0;border-radius:26px;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.16));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 40px 60px -36px rgba(16,30,48,.7)}
+.iv1-letter{left:16px;right:16px;top:12px;bottom:12px;z-index:2;display:flex!important;flex-direction:column;align-items:center;gap:6px;padding:26px 18px 0;border-radius:20px;color:var(--th-colour-ink);background:linear-gradient(180deg,#fdfeff,#eaf1f9);box-shadow:inset 0 1.5px 0 #fff,0 10px 30px -18px rgba(16,30,48,.5);transition:transform 1.3s var(--th-ease) 1.05s}
+.iv1-letter small{font-size:14px;color:var(--th-colour-ink-2)}
+.iv1-letter b{font-size:25px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.iv1-letter em{font-style:normal;font-size:11px;margin-top:6px;color:var(--th-colour-ink-2)}
+/* The pocket: everything but the V under the flap */
+.iv1-front{inset:0;z-index:3;border-radius:26px;clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);background:linear-gradient(175deg,#c9d6e3,#a3b6ca 70%,#9cb0c5);box-shadow:inset 0 -1.5px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.45)}
+.iv1-flapw{left:0;right:0;top:0;height:62%;z-index:4;transform-origin:50% 0;filter:drop-shadow(0 6px 7px rgba(40,62,88,.28));transition:transform .9s var(--th-ease) .35s,z-index 0s .78s}
+.iv1-flap{position:absolute;inset:0;border-radius:26px 26px 0 0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#e3eaf1,#b9c9d9)}
+.iv1-seal{left:50%;top:62%;z-index:5;width:54px;height:54px;margin:-27px 0 0 -27px;display:grid!important;place-items:center;border-radius:50%;font-size:21px;font-weight:500;color:var(--th-colour-ink);background:radial-gradient(circle at 35% 30%,#fff,#e4ebf2);box-shadow:inset 0 0 0 4px rgba(255,255,255,.7),inset 0 0 0 5px rgba(26,32,40,.08),0 10px 20px -8px rgba(16,30,48,.5);transition:opacity .35s,transform .45s var(--th-ease)}
+.iv1-words{display:grid;justify-items:center;gap:12px;margin-top:40px;opacity:0;transform:translateY(12px);transition:opacity .9s var(--th-ease) 1.9s,transform .9s var(--th-ease) 1.9s}
+.iv1-words .th-headline{font-size:var(--th-type-headline)}
+.iv1{--iv-foot:.5;--iv-reach:72%}
+.iv1-words .th-lead,.iv5-page .th-lead{color:#fff}
+.iv1-words .th-btn{margin-top:14px;min-width:220px}
+/* Open */
+.iv1.open .iv1-seal{opacity:0;transform:scale(.7)}
+.iv1.open .iv1-flapw{transform:rotateX(180deg);z-index:0}
+.iv1.open .iv1-letter{transform:translateY(-62%)}
+.iv1.open .iv1-words{opacity:1;transform:none}
+/* Closing again: the letter goes in first, then the flap */
+.iv1:not(.open) .iv1-letter{transition-delay:0s}
+.iv1:not(.open) .iv1-flapw{transition-delay:.9s,.9s}
+.iv1:not(.open) .iv1-seal{transition-delay:1.6s}
+.iv1:not(.open) .iv1-words{transition-delay:0s}
+@container (min-width:521px){
+  .iv1{padding-top:110px}
+  .iv1-env{width:380px;margin-top:150px}
+  .iv1-letter b{font-size:28px}
+  .iv1-words .th-headline{font-size:46px}
+}
+
+/* ---------- 2. Ticket: a pearl ticket torn along a line of gauge ticks ---------- */
+.iv2{isolation:isolate;display:grid;place-items:center;padding:56px 40px;background:var(--th-ground-light)}
+.iv2>.th-photo img{--th-pos:50% 60%}
+.iv2-shadow{position:relative;width:100%;max-width:760px;filter:drop-shadow(0 34px 40px rgba(16,30,48,.2)) drop-shadow(0 2px 3px rgba(16,30,48,.08));transform:translateY(24px) rotate(-1.2deg);opacity:0;transition:transform 1.2s var(--th-ease),opacity .9s var(--th-ease)}
+.iv2.iv-in .iv2-shadow{transform:none;opacity:1}
+.iv2-ticket{--iv2-stub:236px;display:flex;border-radius:40px;color:var(--th-colour-ink);background:linear-gradient(160deg,#fdfeff,#eaf1f9);
+  -webkit-mask:radial-gradient(circle at calc(100% - var(--iv2-stub)) 0,#0000 17px,#000 17.5px),radial-gradient(circle at calc(100% - var(--iv2-stub)) 100%,#0000 17px,#000 17.5px);-webkit-mask-composite:source-in;
+  mask:radial-gradient(circle at calc(100% - var(--iv2-stub)) 0,#0000 17px,#000 17.5px),radial-gradient(circle at calc(100% - var(--iv2-stub)) 100%,#0000 17px,#000 17.5px);mask-composite:intersect}
+.iv2-main{flex:1;min-width:0;display:grid;gap:26px;padding:34px 34px 36px 40px}
+.iv2-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.iv2-top .th-wordmark{font-size:14px}
+.iv2 .th-headline{font-size:44px}
+.iv2-fields{display:flex;flex-wrap:wrap;gap:18px 36px;margin:0}
+.iv2-fields div{display:grid;gap:5px}
+.iv2-fields dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--th-colour-ink-2)}
+.iv2-fields dd{margin:0;display:flex;align-items:center;gap:8px;font-size:19px;font-weight:500}
+/* The tear: 21 ticks, one every ten years from 0 to 200, long at 0, 50, 100, 150 and 200 */
+.iv2-perf{flex:none;width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:32px 0;position:relative}
+.iv2-perf::before{content:"";position:absolute;top:24px;bottom:24px;left:0;border-left:1.5px dotted rgba(26,32,40,.22)}
+.iv2-perf i{display:block;width:9px;height:1.3px;border-radius:1px;background:var(--th-colour-ink-3)}
+.iv2-perf i:nth-child(5n+1){width:17px;background:var(--th-colour-ink)}
+.iv2-stub{flex:none;width:var(--iv2-stub);display:grid;align-content:center;justify-items:center;gap:10px;padding:30px 26px;text-align:center}
+.iv2-num{display:flex;align-items:baseline;gap:6px}
+.iv2-num .th-num{font-size:64px}
+.iv2-num small{font-size:14px;color:var(--th-colour-ink-2)}
+.iv2-line{font-size:15px;line-height:1.35;color:var(--th-colour-ink-2)}
+.iv2-stub .th-btn{margin-top:12px;width:100%;padding:0 20px}
+@container (max-width:620px){
+  .iv2{padding:36px 18px}
+  .iv2-shadow{transform:translateY(24px) rotate(1.5deg)}
+  .iv2-ticket{--iv2-stub:232px;flex-direction:column;border-radius:40px;
+    -webkit-mask:radial-gradient(circle at 0 calc(100% - var(--iv2-stub)),#0000 17px,#000 17.5px),radial-gradient(circle at 100% calc(100% - var(--iv2-stub)),#0000 17px,#000 17.5px);-webkit-mask-composite:source-in;
+    mask:radial-gradient(circle at 0 calc(100% - var(--iv2-stub)),#0000 17px,#000 17.5px),radial-gradient(circle at 100% calc(100% - var(--iv2-stub)),#0000 17px,#000 17.5px);mask-composite:intersect}
+  .iv2-main{gap:24px;padding:32px 26px 34px}
+  .iv2 .th-headline{font-size:36px}
+  .iv2-fields{gap:16px 26px}
+  .iv2-fields div:last-child{flex-basis:100%}
+  .iv2-perf{width:auto;height:0;flex-direction:row;align-items:center;padding:0 30px}
+  .iv2-perf::before{top:0;bottom:auto;left:24px;right:24px;border-left:0;border-top:1.5px dotted rgba(26,32,40,.22)}
+  .iv2-perf i{width:1.3px;height:9px}
+  .iv2-perf i:nth-child(5n+1){width:1.3px;height:17px}
+  .iv2-stub{width:auto;height:var(--iv2-stub);align-content:center;justify-items:start;gap:8px;padding:22px 26px 26px;text-align:left}
+  .iv2-stub .th-btn{margin-top:14px}
+  .iv2-num .th-num{font-size:52px}
+  }
+
+/* ---------- 3. Letter: type only, on pearl, signed by the member ---------- */
+.iv3{display:grid;place-items:center;padding:64px 32px;background:linear-gradient(180deg,#fbfcfd,#eef2f6)}
+.iv3-sheet{width:100%;max-width:520px;display:grid;justify-items:start;color:var(--th-colour-ink)}
+.iv3-mark{font-size:13px;color:var(--th-colour-ink);margin-bottom:64px}
+.iv3-to{font-size:19px;color:var(--th-colour-ink-2)}
+.iv3-big{margin-top:10px!important;font-size:44px;line-height:1.06;font-weight:300;letter-spacing:-.025em;text-wrap:balance}
+.iv3-p{margin-top:22px!important;font-size:17px;line-height:1.55;color:var(--th-colour-ink-2);max-width:44ch}
+.iv3-sign{display:grid;gap:4px;margin:40px 0 44px;padding-top:0}
+.iv3-sign span{font-size:58px;line-height:1;font-weight:200;letter-spacing:-.03em}
+.iv3-sign small{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--th-colour-ink-2)}
+.iv3-sign::before{content:"";display:block;width:40px;height:1.5px;margin-bottom:22px;background:var(--th-colour-ink)}
+.iv3 .th-btn{min-width:200px}
+/* Calm motion: the lines arrive one after the other */
+.iv3-sheet>*{opacity:0;transform:translateY(10px);transition:opacity .9s var(--th-ease),transform .9s var(--th-ease)}
+.iv3.iv-in .iv3-sheet>*{opacity:1;transform:none}
+.iv3.iv-in .iv3-sheet>:nth-child(2){transition-delay:.25s}
+.iv3.iv-in .iv3-sheet>:nth-child(3){transition-delay:.45s}
+.iv3.iv-in .iv3-sheet>:nth-child(4){transition-delay:.75s}
+.iv3.iv-in .iv3-sheet>:nth-child(5){transition-delay:.95s}
+.iv3.iv-in .iv3-sheet>:nth-child(6){transition-delay:1.25s}
+.iv3.iv-in .iv3-sheet>:nth-child(7){transition-delay:1.5s}
+@container (max-width:520px){
+  .iv3{place-items:start center;padding:40px 28px 40px}
+  .iv3-mark{margin-bottom:56px}
+  .iv3-big{font-size:36px}
+  .iv3-p{font-size:16px;margin-top:18px!important}
+  .iv3-sign{margin:32px 0 36px}
+  .iv3-sign span{font-size:50px}
+  .iv3 .th-btn{width:100%}
+}
+
+/* ---------- 4. Mist: one picture, one line, one button ---------- */
+.iv4{display:flex;flex-direction:column;justify-content:flex-end;padding:48px 56px 60px}
+.iv4 .th-photo img{--th-pos:80% 50%;transform:scale(1.07);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
+.iv4.iv-in .th-photo img{transform:none}
+.iv4-mark{position:absolute;top:36px;left:56px;font-size:15px}
+.iv4-words{display:grid;justify-items:start;gap:34px;max-width:780px;opacity:0;transform:translateY(14px);transition:opacity 1.2s var(--th-ease) .3s,transform 1.2s var(--th-ease) .3s}
+.iv4.iv-in .iv4-words{opacity:1;transform:none}
+.iv4 .th-headline{font-size:56px}
+.iv4-to{display:block}
+.iv4 .th-btn{min-width:220px}
+@container (max-width:520px){
+  .iv4{padding:40px 24px 40px}
+  .iv4 .th-photo img{--th-pos:86% 50%}
+  .iv4-mark{left:24px;top:34px}
+  .iv4-words{gap:28px}
+  .iv4 .th-headline{font-size:40px}
+  .iv4 .th-btn{width:100%}
+}
+
+/* ---------- 5. Message: the link in a message, then the page it opens ---------- */
+.iv5{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.iv5-chat{display:flex;flex-direction:column;align-items:center;padding:34px 28px 40px;background:linear-gradient(180deg,#fbfcfd,#eef2f6);border-right:1px solid var(--th-colour-line)}
+.iv5-who{display:grid;justify-items:center;gap:6px;font-size:13px;color:var(--th-colour-ink)}
+.iv5-day{margin-top:auto!important;font-size:13px;color:var(--th-colour-ink-2)}
+.iv5-link{align-self:flex-start;display:grid;width:270px;max-width:86%;margin-top:12px;padding:0;border:0;border-radius:20px;overflow:hidden;text-align:left;font-family:inherit;cursor:pointer;background:#e3e9ef;box-shadow:0 1px 0 rgba(26,32,40,.04);transition:transform .35s var(--th-ease),box-shadow .35s}
+.iv5-link:hover{transform:translateY(-2px);box-shadow:0 18px 30px -20px rgba(16,30,48,.5)}
+.iv5-link:focus-visible{outline:2px solid var(--th-colour-ink);outline-offset:3px;border-radius:20px}
+.iv5-link .th-photo{display:block;aspect-ratio:1.6;--th-pos:50% 30%}
+.iv5-link-text{display:grid;gap:3px;padding:12px 15px 14px}
+.iv5-link-text b{font-size:15px;font-weight:600;line-height:1.25;color:var(--th-colour-ink)}
+.iv5-link-text small{font-size:13px;color:var(--th-colour-ink-2)}
+.iv5-page{display:flex;flex-direction:column;align-items:center;padding:30px 32px 44px;text-align:center}
+.iv5-page .th-photo img{--th-pos:50% 20%}
+.iv5-page:focus{outline:0}
+.iv5-bar{align-self:stretch;display:flex;align-items:center;justify-content:center;min-height:46px}
+.iv5-bar .th-wordmark{font-size:15px}
+.iv5-back{display:none!important}
+.iv5-chip{margin-top:22px;gap:10px;padding-left:22px}
+.iv5-arc{width:300px;max-width:100%;margin-top:auto}
+.iv5-page .th-headline{margin-top:24px}
+.iv5-page .th-lead{margin-top:10px}
+.iv5-page .th-btn-primary{margin-top:30px;min-width:220px}
+@container (max-width:620px){
+  .iv5{display:block}
+  .iv5-chat{min-height:780px;border-right:0;padding:30px 20px 44px}
+  .iv5-page{position:absolute;inset:0;padding:22px 24px 40px;transform:translateY(102%);visibility:hidden;transition:transform .7s var(--th-ease),visibility 0s .7s;box-shadow:0 -20px 40px -20px rgba(16,30,48,.4)}
+  .iv5.open .iv5-page{transform:none;visibility:visible;transition:transform .7s var(--th-ease),visibility 0s}
+  .iv5-bar{justify-content:space-between}
+  .iv5-back{display:inline-flex!important}
+  .iv5-arc{width:290px}
+  .iv5-page .th-btn-primary{width:100%}
+}
+
+/* ---------- 6. Next steps: the invitation shows what follows ---------- */
+.iv6{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);grid-template-areas:"intro card" "go card";grid-template-rows:1fr 1fr;align-content:center;align-items:end;column-gap:36px;row-gap:28px;padding:110px 44px 64px}
+.iv6 .th-photo img{--th-pos:50% 60%}
+.iv6-mark{position:absolute;top:36px;left:44px;font-size:15px}
+.iv6-intro{grid-area:intro;display:grid;justify-items:start;gap:18px}
+.iv6 .th-headline{font-size:42px}
+.iv6-br{display:block;white-space:nowrap}
+/* A little more body than plain glass, still light, so the small white words keep their contrast */
+.iv6-card{--th-glass-fill:rgba(46,70,98,.44);--th-glass-under:.12}
+.iv6-card{grid-area:card;align-self:center;padding:30px 28px 10px}
+.iv6-label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.iv6-steps{list-style:none;padding:0;margin:20px 0 0}
+.iv6-steps li{position:relative;display:grid;grid-template-columns:24px 1fr;gap:16px;padding-bottom:24px;opacity:0;transform:translateY(8px);transition:opacity .8s var(--th-ease),transform .8s var(--th-ease)}
+.iv6-steps li::before{content:"";position:absolute;left:11.5px;top:28px;bottom:2px;width:1px;background:var(--th-colour-on-line)}
+.iv6-steps li:last-child::before{display:none}
+.iv6-steps i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.iv6-steps li.done i{background:#fff;color:var(--th-colour-ink);box-shadow:none}
+/* The step that comes next carries the one copper dot */
+.iv6-steps li.now i{box-shadow:inset 0 0 0 1.5px #fff}
+.iv6-steps li.now i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--th-colour-copper);box-shadow:0 0 0 3px var(--th-colour-copper-halo);animation:iv6-breathe 3.2s ease-in-out infinite}
+.iv6-steps strong{display:block;font-size:17px;font-weight:600;line-height:24px}
+.iv6-steps p{margin-top:4px;font-size:15px;line-height:1.42;color:var(--th-colour-on-2)}
+.iv6.iv-in .iv6-steps li{opacity:1;transform:none}
+.iv6.iv-in .iv6-steps li:nth-child(2){transition-delay:.3s}
+.iv6.iv-in .iv6-steps li:nth-child(3){transition-delay:.6s}
+@keyframes iv6-breathe{50%{box-shadow:0 0 0 6px var(--th-colour-copper-halo)}}
+.iv6-go{grid-area:go;justify-self:start;align-self:start;min-width:220px}
+@container (max-width:620px){
+  .iv6{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:22px;padding:96px 18px 28px}
+  .iv6-mark{left:24px;top:34px}
+  .iv6-intro{padding:0 6px;gap:14px}
+  .iv6 .th-headline{font-size:36px}
+  .iv6-card{padding:26px 22px 6px;border-radius:40px}
+  .iv6-steps li{padding-bottom:20px}
+  .iv6-steps p{font-size:14px}
+  .iv6-go{justify-self:stretch;width:100%}
+}
+
+/* ---------- Calm motion only when asked for ---------- */
+@media (prefers-reduced-motion:reduce){
+  .iv *,.iv *::before,.iv *::after{transition:none!important;animation:none!important}
+}

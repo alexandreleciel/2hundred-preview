@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>2HUNDRED app icon 5: Night</title>
+<!-- Urbanist is set as text here. Convert the text to outlines before exporting the PNGs. -->
+<style>@font-face{font-family:Urbanist;src:url('../../kit/urbanist.woff2') format('woff2');font-weight:100 900}</style>
+<defs>
+  <linearGradient id="ai5-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c2c3e"/><stop offset="1" stop-color="#101b28"/></linearGradient>
+  <radialGradient id="ai5-l" cx=".5" cy="0" r=".85"><stop offset="0" stop-color="#8ea3b9" stop-opacity=".3"/><stop offset="1" stop-color="#8ea3b9" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1024" height="1024" fill="url(#ai5-g)"/>
+<rect width="1024" height="1024" fill="url(#ai5-l)"/>
+<text x="532" y="622" text-anchor="middle" font-family="Urbanist" font-size="300" font-weight="600" letter-spacing="40" fill="#fff">2H</text>
+</svg>
