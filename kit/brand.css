@@ -1,0 +1,274 @@
+/* ==========================================================================
+   2HUNDRED brand.css
+   The brand, written once: tokens, type, materials, controls and the arc.
+   Values are the app's own (src/styles/system.css). Safe to import into any page: no global resets and
+   no bare element selectors. Every rule starts with a th- class (descendants such as .th-headline b are
+   scoped under it), plus the :root tokens and one @font-face. Load it after Tailwind's preflight.
+   Font: urbanist.woff2 next to this file (Urbanist, variable 100 to 900).
+   Every class starts with th-, every custom property with --th-, so nothing clashes with Tailwind.
+   ========================================================================== */
+
+@font-face{font-family:Urbanist;src:url('urbanist.woff2') format('woff2');font-weight:100 900;font-display:swap}
+
+:root{
+  /* The mist range, darkest to lightest */
+  --th-colour-navy:#101b28;
+  --th-colour-slate:#1c2c3e;
+  --th-colour-steel:#4f6880;
+  --th-colour-mist:#8ea3b9;
+  --th-colour-haze:#a9bccf;
+  --th-colour-fog:#c3d1df;
+  --th-colour-frost:#dfe7ef;
+  /* Cards and words */
+  --th-colour-pearl:#f7f9fb;
+  --th-colour-pearl-2:#edf1f5;
+  --th-colour-ink:#1a2028;
+  --th-colour-ink-2:#5b6774;      /* detail text: 4.5:1 or better on pearl and frost */
+  --th-colour-ink-soft:#505c68;   /* the light half of a headline on light grounds (4.5:1 or better) */
+  --th-colour-ink-3:#a2abb5;      /* lines and faint marks only, never text */
+  --th-colour-ink-photo:#46525f;  /* the light half of a headline on a light picture */
+  --th-colour-ink-card:#3f4b57;   /* the light half of a headline on a pearl card over a picture */
+  --th-colour-line:rgba(26,32,40,.09);
+  /* White on the mist */
+  --th-colour-on:#fff;
+  --th-colour-on-2:rgba(255,255,255,.9);
+  --th-colour-on-3:rgba(255,255,255,.8);
+  --th-colour-on-line:rgba(255,255,255,.26);
+  /* The one warm accent: a small dot for what needs attention, nothing else */
+  --th-colour-copper:#c98d72;
+  --th-colour-copper-halo:rgba(201,141,114,.22);
+  /* The app's own ground, behind every screen */
+  --th-ground-app:linear-gradient(180deg,#6f87a2 0,#7f97b1 420px,#8da3bb 1100px,#879eb7 100%);
+  --th-ground-light:linear-gradient(180deg,#f4f7fa,#e6edf4);
+
+  /* Corners */
+  --th-radius-card:52px;
+  --th-radius-card-small:40px;
+  --th-radius-tile:26px;
+  --th-radius-icon:18px;
+
+  /* Type: Urbanist only. Whole pixels. */
+  --th-font:Urbanist,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --th-type-headline:34px;
+  --th-type-headline-m:27px;
+  --th-type-section:22px;
+  --th-type-button:17px;
+  --th-type-body:16px;
+  --th-type-small:15px;
+  --th-type-note:14px;
+  --th-type-meta:13px;
+  --th-type-tag:12px;
+  --th-num-xl:104px;
+  --th-num-l:76px;
+  --th-num-m:50px;
+  --th-num-s:32px;
+
+  /* Glass */
+  --th-glass-fill:rgba(54,80,110,.22);
+  --th-glass-under:.06;
+  --th-glass-blur:13px;
+  --th-glass-sat:1.15;
+  --th-glass-shadow:16,30,48;
+  --th-deep-a:rgba(30,46,64,.74);
+  --th-deep-b:rgba(14,24,36,.88);
+
+  /* Pictures: deep blue photos are pulled back to the same grey-blue */
+  --th-photo-pull:saturate(.42) brightness(1.2) contrast(.9);
+  --th-photo-soft:saturate(.3) brightness(1.22) contrast(.8);
+  --th-photo-organ:saturate(.34) brightness(1.16) contrast(.88);
+  --th-photo-warm:saturate(.45) brightness(1.06) contrast(.92);
+  --th-veil-mist:linear-gradient(180deg,rgba(84,112,144,.82),rgba(110,138,168,.6) 55%,rgba(134,157,182,.2));
+  --th-veil-even:linear-gradient(180deg,rgba(70,96,128,.86),rgba(80,106,138,.8) 55%,rgba(86,112,144,.78));
+  --th-veil-light:linear-gradient(180deg,rgba(150,172,196,.42),rgba(150,172,196,.3));
+  --th-veil-app:linear-gradient(180deg,rgba(84,112,144,.84),rgba(104,132,162,.74) 55%,rgba(110,138,168,.72));
+  --th-veil-grade:linear-gradient(180deg,rgba(150,172,196,.32),rgba(150,172,196,.22));
+  --th-photo-grade:saturate(.16) brightness(1.12) contrast(.86);
+  --th-photo-portrait:saturate(.55) contrast(.94) brightness(1.06);
+
+  --th-ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* Keyboard focus: always visible. White on pictures and glass, ink on light grounds. */
+.th-site :focus-visible,.th-on-light :focus-visible,.th-pearl :focus-visible{outline:2px solid var(--th-colour-ink);outline-offset:3px;border-radius:12px}
+.th-glass :focus-visible,.th-deep :focus-visible,.th-mist :focus-visible,.th-on-mist :focus-visible{outline-color:#fff}
+
+/* The app's own mist ground, as behind every screen of the app (system.css .stage and .backdrop).
+   Put a light picture in it as .th-photo.th-fill; the app's veil goes over the picture. */
+.th-mist{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:var(--th-ground-app)}
+.th-mist>.th-photo{position:absolute;inset:0;z-index:-1;background:transparent}
+/* The app's veil (system.css .stage --veil), held a little longer so large white words keep 3:1 over light pictures */
+.th-mist>.th-photo::after{background:var(--th-veil-app);mix-blend-mode:multiply}
+
+/* ---------- Wordmark: the whole logo. No symbol. ---------- */
+.th-wordmark{display:inline-flex;align-items:center;font-family:var(--th-font);font-size:19px;font-weight:600;letter-spacing:.22em;line-height:1;white-space:nowrap;margin-right:-.22em;text-decoration:none;color:inherit}
+
+/* ---------- Type ---------- */
+.th-headline{margin:0;font-family:var(--th-font);font-size:var(--th-type-headline);line-height:1.04;letter-spacing:-.022em;font-weight:300;text-wrap:balance}
+.th-headline b{font-weight:700}
+.th-headline span{color:var(--th-colour-on-2)}
+.th-on-light .th-headline span,.th-pearl .th-headline span{color:var(--th-colour-ink-soft)}
+.th-lead{text-wrap:balance;margin:0;font-size:var(--th-type-body);line-height:1.42;color:var(--th-colour-on-2)}
+.th-note{margin:0;font-size:var(--th-type-note);line-height:1.42;color:var(--th-colour-on-2)}
+.th-on-light .th-lead,.th-on-light .th-note,.th-pearl .th-lead,.th-pearl .th-note{color:var(--th-colour-ink-2)}
+.th-num{font-weight:250;letter-spacing:-.035em;line-height:.86;font-variant-numeric:tabular-nums;display:inline-flex;align-items:baseline;white-space:nowrap}
+.th-num small{font-weight:300;letter-spacing:.01em;color:var(--th-colour-on-3);text-transform:uppercase;margin-left:.06em}
+.th-on-light .th-num small,.th-pearl .th-num small{color:var(--th-colour-ink-2)}
+.th-num small.th-lab{text-transform:none}
+.th-num-xl{font-size:var(--th-num-xl)}.th-num-xl small{font-size:30px}
+.th-num-l{font-size:var(--th-num-l)}.th-num-l small{font-size:24px}
+.th-num-m{font-size:var(--th-num-m)}.th-num-m small{font-size:17px}
+.th-num-s{font-size:var(--th-num-s);letter-spacing:-.02em;font-weight:300}.th-num-s small{font-size:13px}
+
+/* ---------- Materials ---------- */
+.th-glass,.th-pearl,.th-deep{position:relative}
+.th-glass{color:#fff;
+  background:
+    radial-gradient(130% 90% at 100% 100%,rgba(255,255,255,.2),rgba(255,255,255,0) 52%),
+    radial-gradient(100% 70% at 0 0,rgba(255,255,255,.15),rgba(255,255,255,0) 58%),
+    linear-gradient(var(--th-glass-fill),var(--th-glass-fill)),
+    rgba(16,40,84,var(--th-glass-under));
+  -webkit-backdrop-filter:blur(var(--th-glass-blur)) saturate(var(--th-glass-sat)) brightness(1.03);backdrop-filter:blur(var(--th-glass-blur)) saturate(var(--th-glass-sat)) brightness(1.03);
+  box-shadow:inset 0 1.5px 0 0 rgba(255,255,255,.62),inset 0 0 0 1px rgba(255,255,255,.1),inset 0 0 26px 2px rgba(255,255,255,.1),inset 0 -30px 40px -32px rgba(255,255,255,.26),inset -26px 0 38px -30px rgba(255,255,255,.36),inset 26px 0 38px -32px rgba(255,255,255,.22),0 34px 60px -38px rgba(var(--th-glass-shadow),.6)}
+/* Glass over a very light picture: a little more body so white words keep their contrast. */
+.th-glass.th-dense{--th-glass-fill:rgba(36,58,84,.68);--th-glass-under:.2}
+.th-glass::before,.th-deep::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;
+  background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(255,255,255,.2) 26%,rgba(255,255,255,.06) 58%,rgba(255,255,255,.62));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.th-deep::before{opacity:.45}
+.th-deep{color:#fff;background:linear-gradient(155deg,var(--th-deep-a),var(--th-deep-b));-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1.5px 0 rgba(255,255,255,.16),0 30px 54px -30px rgba(var(--th-glass-shadow),.8)}
+.th-pearl{color:var(--th-colour-ink);background:linear-gradient(180deg,#fdfeff,#eaf1f9);
+  box-shadow:inset 0 1.5px 0 #fff,inset 0 -24px 30px -26px rgba(96,140,196,.5),0 30px 54px -34px rgba(var(--th-glass-shadow),.55)}
+.th-card{border-radius:var(--th-radius-card);padding:24px 22px}
+
+/* Glass and deep always carry white words, also inside a light section */
+.th-on-light .th-glass .th-headline span,.th-on-light .th-deep .th-headline span{color:var(--th-colour-on-2)}
+.th-on-light .th-glass .th-lead,.th-on-light .th-glass .th-note,.th-on-light .th-deep .th-lead,.th-on-light .th-deep .th-note{color:var(--th-colour-on-2)}
+.th-on-light .th-glass .th-num small,.th-on-light .th-deep .th-num small{color:var(--th-colour-on-3)}
+.th-on-light .th-glass .th-btn-primary,.th-on-light .th-deep .th-btn-primary{background:#fff;color:var(--th-colour-ink)}
+.th-on-light .th-glass .th-btn-glass,.th-on-light .th-deep .th-btn-glass{color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.th-on-light .th-glass .th-tag{background:#fff;color:var(--th-colour-ink)}
+
+/* ---------- Pictures: a photo, its treatment, its veil ---------- */
+.th-photo{position:relative;overflow:hidden;background:var(--th-colour-fog)}
+.th-photo>img,.th-photo>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--th-pos,50% 25%)}
+.th-photo>picture{position:absolute;inset:0}
+.th-photo::after{content:"";position:absolute;inset:0;pointer-events:none}
+.th-photo.th-fill{position:absolute;inset:0;z-index:-1}
+.th-photo.th-pos-top{--th-pos:50% 8%}.th-photo.th-pos-face{--th-pos:50% 18%}.th-photo.th-pos-mid{--th-pos:50% 50%}.th-photo.th-pos-low{--th-pos:50% 70%}
+.th-photo.th-pull img{filter:var(--th-photo-pull)}
+.th-photo.th-soft img{filter:var(--th-photo-soft)}
+.th-photo.th-organ img{filter:var(--th-photo-organ)}
+.th-photo.th-warm img{filter:var(--th-photo-warm)}
+.th-photo.th-veil::after{background:var(--th-veil-mist);mix-blend-mode:multiply}
+.th-photo.th-veil-even::after{background:var(--th-veil-even);mix-blend-mode:multiply}
+.th-photo.th-veil-light::after{background:var(--th-veil-light);mix-blend-mode:multiply}
+
+/* One grade for every picture on the site: light, quiet, grey-blue. */
+.th-photo.th-grade img{filter:var(--th-photo-grade)}
+/* A portrait in a row of pictures: the same grade, softened, so it sits with the mist pictures */
+.th-photo.th-grade.th-soften img{filter:var(--th-photo-grade) blur(2px)}
+.th-photo.th-grade::after{background:var(--th-veil-grade);mix-blend-mode:multiply}
+/* Portraits are the one sharp exception: small, and softened in tone. */
+.th-portrait,.th-photo.th-portrait img{filter:var(--th-photo-portrait)}
+
+/* ---------- Buttons and small controls ---------- */
+.th-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:60px;padding:0 30px;border:0;border-radius:30px;font-family:var(--th-font);font-size:var(--th-type-button);font-weight:500;letter-spacing:.005em;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .25s var(--th-ease),background-color .25s,box-shadow .25s}
+.th-btn:active{transform:scale(.975)}
+.th-btn-primary{background:#fff;color:var(--th-colour-ink);box-shadow:0 18px 34px -20px rgba(16,30,48,.6)}
+.th-on-light .th-btn-primary,.th-pearl .th-btn-primary{background:var(--th-colour-ink);color:#fff;box-shadow:0 18px 34px -22px rgba(16,30,48,.7)}
+.th-btn-glass{color:#fff;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.th-on-light .th-btn-glass,.th-pearl .th-btn-glass{color:var(--th-colour-ink);background:rgba(26,32,40,.045);box-shadow:inset 0 0 0 1px rgba(26,32,40,.14);-webkit-backdrop-filter:none;backdrop-filter:none}
+.th-btn-quiet{min-height:46px;padding:0 4px;background:none;font-size:var(--th-type-small);color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--th-colour-on-line)}
+.th-on-light .th-btn-quiet,.th-pearl .th-btn-quiet{color:var(--th-colour-ink-2);text-decoration-color:rgba(26,32,40,.2)}
+.th-btn-small{min-height:44px;padding:0 18px;font-size:var(--th-type-small);border-radius:22px}
+.th-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 17px;border-radius:22px;font-size:var(--th-type-small);color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);white-space:nowrap}
+.th-on-light .th-chip,.th-pearl .th-chip{color:var(--th-colour-ink);background:rgba(26,32,40,.05);box-shadow:inset 0 0 0 1px var(--th-colour-line);-webkit-backdrop-filter:none;backdrop-filter:none}
+.th-tag{display:inline-block;height:26px;line-height:26px;padding:0 12px;border-radius:13px;font-size:var(--th-type-tag);font-weight:500;letter-spacing:.02em;background:#fff;color:var(--th-colour-ink);white-space:nowrap;font-style:normal}
+.th-tag.th-soft{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.42)}
+.th-pearl .th-tag,.th-on-light .th-tag{background:var(--th-colour-ink);color:#fff}
+.th-pearl .th-tag.th-soft,.th-on-light .th-tag.th-soft{background:rgba(26,32,40,.07);color:var(--th-colour-ink)}
+.th-segmented{display:inline-flex;padding:5px;border-radius:32px;background:rgba(16,27,40,.32);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.th-segmented button{min-height:44px;padding:0 17px;border:0;border-radius:24px;background:none;font-family:var(--th-font);font-size:var(--th-type-small);color:#fff;cursor:pointer;transition:background-color .25s,color .25s}
+.th-segmented button[aria-pressed="true"]{background:#fff;color:var(--th-colour-ink);font-weight:500;box-shadow:0 6px 16px -8px rgba(16,30,48,.6)}
+.th-on-light .th-segmented,.th-pearl .th-segmented{background:rgba(26,32,40,.06);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.th-on-light .th-segmented button,.th-pearl .th-segmented button{color:var(--th-colour-ink-2)}
+.th-on-light .th-segmented button[aria-pressed="true"],.th-pearl .th-segmented button[aria-pressed="true"]{background:var(--th-colour-ink);color:#fff}
+.th-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--th-colour-copper);box-shadow:0 0 0 3px var(--th-colour-copper-halo);flex:none}
+.th-status{display:inline-flex;align-items:center;gap:7px;font-size:var(--th-type-note)}
+.th-status i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.6}
+.th-status.th-attention i{background:var(--th-colour-copper);opacity:1;box-shadow:0 0 0 3px var(--th-colour-copper-halo)}
+.th-check{flex:none;width:34px;height:34px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:transparent;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--th-colour-ink-3)}
+.th-check[aria-checked="true"]{background:var(--th-colour-ink);color:#fff;box-shadow:none}
+.th-glass .th-check,.th-deep .th-check{box-shadow:inset 0 0 0 1.5px var(--th-colour-on-3)}
+.th-glass .th-check[aria-checked="true"],.th-deep .th-check[aria-checked="true"]{background:#fff;color:var(--th-colour-ink)}
+.th-switch{flex:none;width:52px;height:32px;border:0;border-radius:16px;background:rgba(26,32,40,.14);padding:3px;cursor:pointer;transition:background-color .25s}
+.th-switch i{display:block;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(16,30,48,.3);transition:transform .25s var(--th-ease)}
+.th-switch[aria-checked="true"]{background:var(--th-colour-ink)}.th-switch[aria-checked="true"] i{transform:translateX(20px)}
+.th-glass .th-switch{background:rgba(255,255,255,.2)}.th-glass .th-switch[aria-checked="true"]{background:rgba(255,255,255,.62)}
+
+/* Rows */
+.th-rows{display:grid}
+.th-row{display:flex;align-items:center;gap:14px;width:100%;padding:15px 0;min-height:66px;border-top:1px solid var(--th-colour-line);text-align:left}
+.th-rows>.th-row:first-child{border-top:0}
+.th-glass .th-row,.th-deep .th-row{border-color:var(--th-colour-on-line)}
+.th-row-icon{flex:none;width:44px;height:44px;border-radius:var(--th-radius-icon);display:grid;place-items:center;background:rgba(26,32,40,.05);color:var(--th-colour-ink);overflow:hidden}
+.th-glass .th-row-icon,.th-deep .th-row-icon{background:rgba(255,255,255,.16);color:#fff}
+.th-row-icon img{width:100%;height:100%;object-fit:cover}
+.th-row-text{flex:1;min-width:0;display:grid;gap:3px}
+.th-row-text strong{font-size:var(--th-type-body);font-weight:500;line-height:1.2;display:flex;align-items:center;gap:8px}
+.th-row-text small{font-size:var(--th-type-note);line-height:1.3;color:var(--th-colour-ink-2)}
+.th-glass .th-row-text small,.th-deep .th-row-text small{color:var(--th-colour-on-2)}
+.th-row-meta{flex:none;font-size:var(--th-type-note);color:var(--th-colour-ink-2);text-align:right}
+.th-glass .th-row-meta,.th-deep .th-row-meta{color:var(--th-colour-on-2)}
+
+/* Icons (drawn by icons.js from the app's paths) */
+.th-icon{display:block;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.th-icon.th-solid{fill:currentColor;stroke:none}
+
+/* ---------- The arc (drawn by arc.js). Tone white on pictures, ink on light grounds. The core stays white. ---------- */
+.th-arc{display:block;width:100%;height:auto;overflow:visible;font-family:var(--th-font);
+  --th-arc-line:#fff;--th-arc-faint:rgba(255,255,255,.38);--th-arc-rest:rgba(255,255,255,.75);--th-arc-text:#fff;--th-arc-text-2:#fff;
+  --th-arc-halo:rgba(255,255,255,.3);--th-arc-core:#fff;--th-arc-core-text:var(--th-colour-ink);--th-arc-core-unit:var(--th-colour-ink-2);--th-arc-ring:rgba(255,255,255,.12);--th-arc-core-shadow:rgba(16,30,48,.35)}
+.th-arc.th-tone-ink{--th-arc-line:var(--th-colour-ink);--th-arc-faint:rgba(26,32,40,.24);--th-arc-rest:rgba(26,32,40,.42);--th-arc-text:var(--th-colour-ink);--th-arc-text-2:var(--th-colour-ink-2);
+  --th-arc-halo:rgba(26,32,40,.12);--th-arc-ring:rgba(26,32,40,.05);--th-arc-core-shadow:rgba(16,30,48,.2)}
+.th-arc .th-tick{stroke:var(--th-arc-faint);stroke-width:1.2;stroke-linecap:round}
+.th-arc .th-tick.th-lit{stroke:var(--th-arc-line)}
+.th-arc .th-rest{fill:none;stroke:var(--th-arc-rest);stroke-width:1.8;stroke-dasharray:.5 6.5;stroke-linecap:round}
+.th-arc .th-lived{fill:none;stroke:var(--th-arc-line);stroke-width:2.6;stroke-linecap:round}
+.th-arc .th-needle{stroke:var(--th-arc-line);stroke-width:1.2;stroke-linecap:round;opacity:.75}
+.th-arc .th-handle{fill:var(--th-arc-line)}
+.th-arc .th-halo{fill:var(--th-arc-halo)}
+.th-arc .th-ghost{fill:none;stroke:var(--th-arc-faint);stroke-width:1;stroke-dasharray:7 7}
+.th-arc .th-age,.th-arc .th-hour{font-size:11px;fill:var(--th-arc-text-2);letter-spacing:.04em}
+.th-arc .th-age.th-strong{font-size:15px;font-weight:500;fill:var(--th-arc-text);letter-spacing:0}
+.th-arc .th-end{font-size:14px;fill:var(--th-arc-text-2)}
+.th-arc .th-end .th-b{font-weight:500;fill:var(--th-arc-text);font-size:15px}
+.th-arc .th-core{fill:var(--th-arc-core);filter:drop-shadow(0 10px 14px var(--th-arc-core-shadow))}
+.th-arc .th-core-ring{fill:var(--th-arc-ring)}
+.th-arc .th-core-num{font-size:38px;font-weight:250;letter-spacing:-.04em;fill:var(--th-arc-core-text)}
+.th-arc .th-core-num.th-big{font-size:50px}
+.th-arc .th-core-unit{font-size:12px;fill:var(--th-arc-core-unit)}
+.th-arc.th-drawn .th-lived{animation:th-arc-draw 1.4s var(--th-ease) both .15s}
+.th-arc.th-drawn .th-hand{animation:th-arc-sweep 1.3s var(--th-ease) both .25s}
+@keyframes th-arc-draw{from{stroke-dasharray:0 1}to{stroke-dasharray:1 1}}
+@keyframes th-arc-sweep{from{transform:rotate(var(--th-sweep,0deg))}}
+
+/* Ring and meter */
+.th-ring{position:relative;display:inline-grid;place-items:center;flex:none}
+.th-ring svg{position:absolute;inset:0}
+.th-ring circle{fill:none}
+.th-ring .th-track{stroke:currentColor;opacity:.18}
+.th-ring .th-value{stroke:currentColor;stroke-linecap:round}
+.th-ring b{font-size:13px;font-weight:500}
+.th-meter{display:grid;gap:6px}
+.th-meter-track{position:relative;height:18px}
+.th-meter-track::before{content:"";position:absolute;left:0;right:0;top:8px;border-top:2px dotted currentColor;opacity:.55}
+.th-meter-track i{position:absolute;left:0;top:7px;height:3px;border-radius:2px;background:currentColor}
+.th-meter-track b{position:absolute;top:-1px;width:0;height:0;margin-left:-7px;border:7px solid transparent;border-top:10px solid currentColor;border-bottom:0}
+.th-meter-ends{display:flex;justify-content:space-between;font-size:13px}
+
+@media (prefers-reduced-motion:reduce){
+  .th-arc.th-drawn .th-lived,.th-arc.th-drawn .th-hand{animation:none}
+  .th-btn,.th-switch,.th-switch i,.th-segmented button{transition:none}
+}

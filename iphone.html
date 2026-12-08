@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#4b5a6b"/>
+<title>2HUNDRED</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg"/>
+<!--
+  2HUNDRED in an iPhone, for presenting.
+  Open http://localhost:4350/iphone.html while the preview is running (npm run dev).
+  The phone fits itself to the window. Press F for full screen. Add a page at the end to start there: iphone.html#/club
+-->
+<style>
+  :root{
+    --w:393px; --h:852px;          /* the screen, in iPhone points (iPhone 15 Pro and 16) */
+    --edge:13px;                   /* black border around the screen */
+    --band:4px;                    /* the titanium band */
+    --screen-r:55px;
+    --scale:1;
+  }
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{overflow:hidden;background:radial-gradient(120% 90% at 50% 0,#6c7d91,#4b5a6b 62%,#3c4856);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;
+    -webkit-user-select:none;user-select:none}
+
+  /* The phone is drawn at its real size and then fitted to the window as one piece. */
+  .phone{position:fixed;left:50%;top:50%;width:calc(var(--w) + (var(--edge) + var(--band)) * 2);height:calc(var(--h) + (var(--edge) + var(--band)) * 2);
+    transform:translate(-50%,-50%) scale(var(--scale));transform-origin:50% 50%;
+    opacity:0;transition:opacity .5s ease}
+  .phone.ready{opacity:1}
+
+  /* A soft shadow on the "table". */
+  .phone::before{content:"";position:absolute;z-index:-1;inset:26px 10px -34px;border-radius:90px;background:rgba(16,24,34,.55);filter:blur(46px)}
+
+  /* Titanium band, with a light edge at the top and a darker one below. */
+  .band{position:absolute;inset:0;border-radius:calc(var(--screen-r) + var(--edge) + var(--band));
+    background:linear-gradient(145deg,#77797e 0,#4b4d52 14%,#2e3034 38%,#3b3d42 62%,#25272a 86%,#5d5f64 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 0 3px 1px rgba(0,0,0,.5),0 2px 5px rgba(10,16,24,.4)}
+  /* Black border inside the band. */
+  .glass{position:absolute;inset:var(--band);border-radius:calc(var(--screen-r) + var(--edge));background:#050506;box-shadow:inset 0 0 0 1.5px #000,inset 0 0 0 2.5px rgba(255,255,255,.07)}
+  .screen{position:absolute;inset:calc(var(--edge) + var(--band));border-radius:var(--screen-r);overflow:hidden;background:#7f97b1;
+    /* keeps the round corners sharp while the app moves inside */
+    isolation:isolate;transform:translateZ(0)}
+  .screen iframe{display:block;width:100%;height:100%;border:0;background:#7f97b1}
+
+  /* Buttons on the sides. */
+  .key{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#26282b,#55575c 45%,#2c2e31)}
+  .key.l{left:-3px;border-radius:2px 0 0 2px}
+  .key.r{right:-3px;border-radius:0 2px 2px 0;background:linear-gradient(270deg,#26282b,#55575c 45%,#2c2e31)}
+  .key.action{top:128px;height:34px}
+  .key.up{top:190px;height:62px}
+  .key.down{top:268px;height:62px}
+  .key.power{top:214px;height:100px}
+
+  /* What iOS draws over every app: the clock, the island, the signs, the home bar. */
+  .ios{position:absolute;inset:0;z-index:2;pointer-events:none;color:#fff}
+  .island{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000}
+  .island::after{content:"";position:absolute;right:13px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;
+    background:radial-gradient(circle at 38% 36%,#27304a 0,#0d1018 46%,#030304 70%)}
+  .clock{position:absolute;left:0;top:11px;width:134px;height:36px;display:grid;place-items:center;padding-left:6px;
+    font-size:17px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .signs{position:absolute;right:0;top:11px;width:134px;height:36px;display:flex;align-items:center;justify-content:center;gap:6px;padding-right:4px}
+  .signs svg{display:block;fill:currentColor}
+  .home{position:absolute;left:50%;bottom:8px;width:138px;height:5px;margin-left:-69px;border-radius:3px;background:rgba(255,255,255,.92);box-shadow:0 0 0 .5px rgba(20,30,45,.14)}
+
+  /* A short note for the presenter. It leaves on its own. */
+  .hint{position:fixed;left:22px;bottom:18px;font-size:13px;letter-spacing:.01em;color:rgba(255,255,255,.62);
+    opacity:0;animation:hint 6s ease 1s both;pointer-events:none}
+  .hint kbd{display:inline-block;min-width:22px;padding:2px 6px;margin:0 3px;border-radius:6px;font:inherit;font-weight:600;color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+  @keyframes hint{0%,100%{opacity:0}12%,80%{opacity:1}}
+  :fullscreen .hint{display:none}
+  @media (prefers-reduced-motion:reduce){.phone{transition:none}.hint{animation:none;opacity:0}}
+</style>
+</head>
+<body>
+<main class="phone" id="phone" aria-label="2HUNDRED app in an iPhone">
+  <div class="band"></div>
+  <i class="key l action"></i><i class="key l up"></i><i class="key l down"></i><i class="key r power"></i>
+  <div class="glass"></div>
+  <div class="screen">
+    <iframe id="app" title="2HUNDRED app" allow="fullscreen"></iframe>
+    <div class="ios" aria-hidden="true">
+      <div class="clock" id="clock">9:41</div>
+      <div class="island"></div>
+      <div class="signs">
+        <!-- mobile signal -->
+        <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.500" width="3" height="6.500" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+        <!-- wifi -->
+        <svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.500 2.600c2.300 0 4.400.900 6 2.400.200.200.500.200.700 0l.800-.800c.200-.200.200-.500 0-.700C14 1.500 11.400.400 8.500.400S3 1.500 1 3.500c-.200.200-.200.500 0 .700l.800.800c.200.200.500.200.700 0 1.600-1.500 3.700-2.400 6-2.400z"/><path d="M8.500 6.400c1.300 0 2.500.500 3.400 1.300.200.200.500.200.700 0l.800-.800c.200-.200.200-.500 0-.700-1.300-1.200-3-2-4.900-2s-3.600.800-4.900 2c-.200.200-.200.500 0 .700l.800.800c.200.200.500.200.700 0 .900-.800 2.100-1.300 3.400-1.300z"/><path d="M10.800 9.500c.200-.200.200-.500 0-.700-.600-.500-1.400-.900-2.300-.900s-1.700.400-2.300.900c-.200.200-.200.500 0 .700l1.900 1.900c.200.200.500.200.700 0l2-1.900z"/></svg>
+        <!-- battery -->
+        <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.800" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.500"/><path d="M25 4.500v4c.800-.300 1.500-1.100 1.500-2s-.700-1.700-1.500-2z" fill-opacity=".45"/></svg>
+      </div>
+      <div class="home"></div>
+    </div>
+  </div>
+</main>
+<p class="hint">Press <kbd>F</kbd> for full screen</p>
+
+<script>
+(() => {
+  const phone = document.getElementById('phone'), frame = document.getElementById('app'), clock = document.getElementById('clock');
+
+  // Where the app runs: next to this file when it is opened from the preview, or the preview address when the file is opened on its own.
+  const sameSite = location.protocol.startsWith('http');
+  const home = sameSite ? new URL('./', location.href).href : 'http://localhost:4350/';
+  const route = location.hash.startsWith('#/') ? location.hash : '#/';
+  frame.src = home + '?device=iphone' + route;
+
+  // Fit the whole phone into the window, with air around it. It never grows past 1.3 times its real size.
+  const fit = () => {
+    const box = {w: phone.offsetWidth + 8, h: phone.offsetHeight};
+    const air = Math.max(28, Math.min(innerHeight, innerWidth) * .045);
+    const scale = Math.min((innerHeight - air * 2) / box.h, (innerWidth - air * 2) / box.w, 1.3);
+    document.documentElement.style.setProperty('--scale', Math.max(.3, scale).toFixed(4));
+  };
+  fit();
+  addEventListener('resize', fit);
+  document.addEventListener('fullscreenchange', fit);
+
+  // The clock shows the real time, like a phone.
+  const tick = () => { const now = new Date(); clock.textContent = now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0'); };
+  tick();
+  setInterval(tick, 5000);
+
+  // F opens and closes full screen. It is ignored while someone types in the app.
+  const typing = target => !!target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+  const onKey = event => {
+    if (event.key.toLowerCase() !== 'f' || event.metaKey || event.ctrlKey || event.altKey || typing(event.target)) return;
+    event.preventDefault();
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.().catch(() => {});
+  };
+  addEventListener('keydown', onKey);
+
+  frame.addEventListener('load', () => {
+    phone.classList.add('ready');
+    if (!sameSite) return;
+    try {
+      const inside = frame.contentWindow;
+      inside.addEventListener('keydown', onKey);
+      // Keep the page of the app in this address, so a reload stays on the same page.
+      const remember = () => history.replaceState(null, '', inside.location.hash || '#/');
+      inside.addEventListener('hashchange', remember);
+      remember();
+    } catch (error) { /* the app is on another address: the phone still works */ }
+  });
+  // If the app is slow to answer, still show the phone.
+  setTimeout(() => phone.classList.add('ready'), 1500);
+})();
+</script>
+</body>
+</html>
